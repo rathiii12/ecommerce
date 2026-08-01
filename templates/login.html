@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}
+Login - HostelHelp
+{% endblock %}
+
+{% block content %}
+
+<h2>Login</h2>
+
+<form action="/login" method="POST">
+
+    <label for="email">Email</label><br>
+    <input type="email"
+           id="email"
+           name="email"
+           placeholder="Enter your email"
+           required>
+    <br><br>
+
+    <label for="password">Password</label><br>
+    <input type="password"
+           id="password"
+           name="password"
+           placeholder="Enter your password"
+           required>
+    <br><br>
+
+    <label for="role">Login As</label><br>
+    <select id="role" name="role" required>
+        <option value="">-- Select Role --</option>
+        <option value="student">Hostel Student</option>
+        <option value="day_scholar">Day Scholar</option>
+        <option value="admin">Admin</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Login</button>
+
+</form>
+
+<br>
+
+<p>
+    Don't have an account?
+    <a href="/register">Register Here</a>
+</p>
+
+<p>
+    <a href="/">Back to Home</a>
+</p>
+
+{% endblock %}

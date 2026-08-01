@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}
+Contact - HostelHelp
+{% endblock %}
+
+{% block content %}
+
+<h2>Contact Us</h2>
+
+<p>If you have any questions, suggestions, or issues, feel free to contact us.</p>
+
+<hr>
+
+<form action="/contact" method="POST">
+
+    <label for="name">Full Name</label><br>
+    <input type="text"
+           id="name"
+           name="name"
+           placeholder="Enter your full name"
+           required>
+    <br><br>
+
+    <label for="email">Email Address</label><br>
+    <input type="email"
+           id="email"
+           name="email"
+           placeholder="Enter your email"
+           required>
+    <br><br>
+
+    <label for="subject">Subject</label><br>
+    <input type="text"
+           id="subject"
+           name="subject"
+           placeholder="Enter subject"
+           required>
+    <br><br>
+
+    <label for="message">Message</label><br>
+    <textarea id="message"
+              name="message"
+              rows="6"
+              cols="50"
+              placeholder="Type your message here..."
+              required></textarea>
+
+    <br><br>
+
+    <button type="submit">Send Message</button>
+    <button type="reset">Clear</button>
+
+</form>
+
+<hr>
+
+<h3>Contact Information</h3>
+
+<p><strong>Project:</strong> HostelHelp</p>
+
+<p><strong>Developed By:</strong> Suvetha & Rathi Meena</p>
+
+<p><strong>Department:</strong> Computer Science and Engineering</p>
+
+<p><strong>College:</strong> Kings College of Engineering</p>
+
+<p><strong>Email:</strong> hostelhelp@gmail.com</p>
+
+<p><strong>Phone:</strong> +91 9876543210</p>
+
+<hr>
+
+<a href="/">
+    <button>Back to Home</button>
+</a>
+
+{% endblock %}

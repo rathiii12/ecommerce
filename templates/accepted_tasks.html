@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}
+Accepted Tasks - HostelHelp
+{% endblock %}
+
+{% block content %}
+
+<h2>My Accepted Tasks</h2>
+
+<p>Here are the requests you have accepted.</p>
+
+<hr>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>Task ID</th>
+        <th>Student Name</th>
+        <th>Item</th>
+        <th>Delivery Location</th>
+        <th>Reward (₹)</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for task in tasks %}
+
+    <tr>
+        <td>{{ task.id }}</td>
+        <td>{{ task.student_name }}</td>
+        <td>{{ task.item_name }}</td>
+        <td>{{ task.delivery_location }}</td>
+        <td>{{ task.reward_amount }}</td>
+        <td>{{ task.status }}</td>
+
+        <td>
+
+            <a href="/request_details/{{ task.request_id }}">
+                <button>View</button>
+            </a>
+
+            {% if task.status == "Accepted" %}
+            <form action="/complete_task/{{ task.id }}" method="POST" style="display:inline;">
+                <button type="submit">Mark as Completed</button>
+            </form>
+            {% endif %}
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<hr>
+
+<h3>Task Summary</h3>
+
+<ul>
+    <li>Total Accepted Tasks: {{ total_tasks }}</li>
+    <li>In Progress: {{ accepted_tasks }}</li>
+    <li>Completed Tasks: {{ completed_tasks }}</li>
+    <li>Total Rewards Earned: ₹{{ total_rewards }}</li>
+</ul>
+
+<hr>
+
+<a href="/request_list">
+    <button>Browse More Requests</button>
+</a>
+
+<a href="/day_scholar_dashboard">
+    <button>Back to Dashboard</button>
+</a>
+
+{% endblock %}

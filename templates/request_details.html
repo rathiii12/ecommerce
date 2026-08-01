@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}
+Request Details - HostelHelp
+{% endblock %}
+
+{% block content %}
+
+<h2>Request Details</h2>
+
+<hr>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>Request ID</th>
+        <td>{{ request.id }}</td>
+    </tr>
+
+    <tr>
+        <th>Student Name</th>
+        <td>{{ request.student_name }}</td>
+    </tr>
+
+    <tr>
+        <th>Request Title</th>
+        <td>{{ request.title }}</td>
+    </tr>
+
+    <tr>
+        <th>Item Name</th>
+        <td>{{ request.item_name }}</td>
+    </tr>
+
+    <tr>
+        <th>Preferred Shop</th>
+        <td>{{ request.shop_name }}</td>
+    </tr>
+
+    <tr>
+        <th>Description</th>
+        <td>{{ request.description }}</td>
+    </tr>
+
+    <tr>
+        <th>Delivery Location</th>
+        <td>{{ request.delivery_location }}</td>
+    </tr>
+
+    <tr>
+        <th>Reward Amount</th>
+        <td>₹{{ request.reward_amount }}</td>
+    </tr>
+
+    <tr>
+        <th>Required Time</th>
+        <td>{{ request.required_time }}</td>
+    </tr>
+
+    <tr>
+        <th>Status</th>
+        <td>{{ request.status }}</td>
+    </tr>
+
+</table>
+
+<br>
+
+{% if request.status == "Pending" %}
+<form action="/accept_request/{{ request.id }}" method="POST">
+    <button type="submit">Accept Request</button>
+</form>
+{% endif %}
+
+<br>
+
+<a href="/request_list">
+    <button>Back to Request List</button>
+</a>
+
+<a href="/day_scholar_dashboard">
+    <button>Dashboard</button>
+</a>
+
+{% endblock %}

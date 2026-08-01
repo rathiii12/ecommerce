@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}
+My Requests - HostelHelp
+{% endblock %}
+
+{% block content %}
+
+<h2>My Requests</h2>
+
+<p>Here are all the requests you have posted.</p>
+
+<hr>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>Request ID</th>
+        <th>Title</th>
+        <th>Item</th>
+        <th>Reward (₹)</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for request in requests %}
+
+    <tr>
+        <td>{{ request.id }}</td>
+        <td>{{ request.title }}</td>
+        <td>{{ request.item_name }}</td>
+        <td>{{ request.reward_amount }}</td>
+        <td>{{ request.status }}</td>
+
+        <td>
+
+            <a href="/request_details/{{ request.id }}">
+                <button>View</button>
+            </a>
+
+            {% if request.status == "Pending" %}
+            <a href="/edit_request/{{ request.id }}">
+                <button>Edit</button>
+            </a>
+
+            <form action="/delete_request/{{ request.id }}" method="POST" style="display:inline;">
+                <button type="submit">Delete</button>
+            </form>
+            {% endif %}
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<hr>
+
+<h3>Request Summary</h3>
+
+<ul>
+    <li>Total Requests: {{ total_requests }}</li>
+    <li>Pending Requests: {{ pending_requests }}</li>
+    <li>Accepted Requests: {{ accepted_requests }}</li>
+    <li>Completed Requests: {{ completed_requests }}</li>
+</ul>
+
+<hr>
+
+<a href="/create_request">
+    <button>Create New Request</button>
+</a>
+
+<a href="/student_dashboard">
+    <button>Back to Dashboard</button>
+</a>
+
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}
+Feedback - HostelHelp
+{% endblock %}
+
+{% block content %}
+
+<h2>Feedback & Rating</h2>
+
+<p>Share your experience with HostelHelp.</p>
+
+<hr>
+
+<form action="/feedback" method="POST">
+
+    <label for="request_id">Request ID</label><br>
+    <input type="number"
+           id="request_id"
+           name="request_id"
+           placeholder="Enter Request ID"
+           required>
+    <br><br>
+
+    <label for="student_name">Student Name</label><br>
+    <input type="text"
+           id="student_name"
+           name="student_name"
+           placeholder="Enter Student Name"
+           required>
+    <br><br>
+
+    <label for="day_scholar_name">Day Scholar Name</label><br>
+    <input type="text"
+           id="day_scholar_name"
+           name="day_scholar_name"
+           placeholder="Enter Day Scholar Name"
+           required>
+    <br><br>
+
+    <label for="rating">Rating</label><br>
+    <select id="rating" name="rating" required>
+        <option value="">-- Select Rating --</option>
+        <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+        <option value="4">⭐⭐⭐⭐ Good</option>
+        <option value="3">⭐⭐⭐ Average</option>
+        <option value="2">⭐⭐ Poor</option>
+        <option value="1">⭐ Very Poor</option>
+    </select>
+
+    <br><br>
+
+    <label for="comments">Comments</label><br>
+    <textarea id="comments"
+              name="comments"
+              rows="5"
+              cols="50"
+              placeholder="Write your feedback here..."
+              required></textarea>
+
+    <br><br>
+
+    <button type="submit">Submit Feedback</button>
+    <button type="reset">Clear</button>
+
+</form>
+
+<hr>
+
+<h3>Previous Feedback</h3>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>Request ID</th>
+        <th>Rating</th>
+        <th>Comments</th>
+    </tr>
+
+    {% for feedback in feedbacks %}
+    <tr>
+        <td>{{ feedback.request_id }}</td>
+        <td>{{ feedback.rating }}/5</td>
+        <td>{{ feedback.comments }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<hr>
+
+<a href="/student_dashboard">
+    <button>Back to Dashboard</button>
+</a>
+
+{% endblock %}

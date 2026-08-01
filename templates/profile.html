@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}
+Profile - HostelHelp
+{% endblock %}
+
+{% block content %}
+
+<h2>My Profile</h2>
+
+<hr>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>Full Name</th>
+        <td>{{ user.name }}</td>
+    </tr>
+
+    <tr>
+        <th>Email</th>
+        <td>{{ user.email }}</td>
+    </tr>
+
+    <tr>
+        <th>Phone Number</th>
+        <td>{{ user.phone }}</td>
+    </tr>
+
+    <tr>
+        <th>Department</th>
+        <td>{{ user.department }}</td>
+    </tr>
+
+    <tr>
+        <th>Year</th>
+        <td>{{ user.year }}</td>
+    </tr>
+
+    <tr>
+        <th>Role</th>
+        <td>{{ user.role }}</td>
+    </tr>
+
+    <tr>
+        <th>College ID</th>
+        <td>{{ user.college_id }}</td>
+    </tr>
+
+</table>
+
+<hr>
+
+<h3>Account Summary</h3>
+
+<ul>
+    <li>Total Requests : {{ total_requests }}</li>
+    <li>Completed Requests : {{ completed_requests }}</li>
+    <li>Accepted Tasks : {{ accepted_tasks }}</li>
+    <li>Rewards Earned : ₹{{ total_rewards }}</li>
+</ul>
+
+<hr>
+
+<h3>Account Actions</h3>
+
+<a href="/edit_profile">
+    <button>Edit Profile</button>
+</a>
+
+<a href="/change_password">
+    <button>Change Password</button>
+</a>
+
+<a href="/logout">
+    <button>Logout</button>
+</a>
+
+<br><br>
+
+<a href="/student_dashboard">
+    <button>Back to Dashboard</button>
+</a>
+
+{% endblock %}

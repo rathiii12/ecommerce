@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}
+Day Scholar Dashboard - HostelHelp
+{% endblock %}
+
+{% block content %}
+
+<h2>Day Scholar Dashboard</h2>
+
+<p>Welcome, {{ username }}!</p>
+
+<hr>
+
+<h3>Quick Actions</h3>
+
+<ul>
+    <li><a href="/browse_requests">📋 Browse Available Requests</a></li>
+    <li><a href="/accepted_tasks">✅ My Accepted Tasks</a></li>
+    <li><a href="/profile">👤 My Profile</a></li>
+    <li><a href="/feedback">⭐ View Feedback</a></li>
+</ul>
+
+<hr>
+
+<h3>Available Requests</h3>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>Request ID</th>
+        <th>Student</th>
+        <th>Item</th>
+        <th>Reward (₹)</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    <tr>
+        <td>101</td>
+        <td>Rathi Meena</td>
+        <td>Groceries</td>
+        <td>80</td>
+        <td>Pending</td>
+        <td>
+            <a href="/accept_request/101">
+                <button>Accept</button>
+            </a>
+        </td>
+    </tr>
+
+    <tr>
+        <td>102</td>
+        <td>Suvetha</td>
+        <td>Birthday Cake</td>
+        <td>150</td>
+        <td>Pending</td>
+        <td>
+            <a href="/accept_request/102">
+                <button>Accept</button>
+            </a>
+        </td>
+    </tr>
+
+</table>
+
+<hr>
+
+<h3>My Accepted Tasks</h3>
+
+<ul>
+    <li>📦 Grocery Delivery - In Progress</li>
+    <li>🎂 Cake Delivery - Completed</li>
+</ul>
+
+<hr>
+
+<h3>Account</h3>
+
+<a href="/profile">
+    <button>View Profile</button>
+</a>
+
+<a href="/logout">
+    <button>Logout</button>
+</a>
+
+{% endblock %}

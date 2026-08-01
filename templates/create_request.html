@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}
+Create Request - HostelHelp
+{% endblock %}
+
+{% block content %}
+
+<h2>Create a New Request</h2>
+
+<p>Fill in the details below to post your errand request.</p>
+
+<hr>
+
+<form action="/create_request" method="POST">
+
+    <label for="title">Request Title</label><br>
+    <input type="text"
+           id="title"
+           name="title"
+           placeholder="Example: Need Groceries"
+           required>
+    <br><br>
+
+    <label for="item_name">Item Name</label><br>
+    <input type="text"
+           id="item_name"
+           name="item_name"
+           placeholder="Example: Milk, Bread, Notebook"
+           required>
+    <br><br>
+
+    <label for="shop_name">Preferred Shop</label><br>
+    <input type="text"
+           id="shop_name"
+           name="shop_name"
+           placeholder="Example: Reliance Smart"
+           required>
+    <br><br>
+
+    <label for="description">Description</label><br>
+    <textarea id="description"
+              name="description"
+              rows="5"
+              cols="50"
+              placeholder="Enter complete details about your request..."
+              required></textarea>
+    <br><br>
+
+    <label for="delivery_location">Delivery Location</label><br>
+    <input type="text"
+           id="delivery_location"
+           name="delivery_location"
+           placeholder="Example: Hostel Block A, Room 205"
+           required>
+    <br><br>
+
+    <label for="reward_amount">Reward Amount (₹)</label><br>
+    <input type="number"
+           id="reward_amount"
+           name="reward_amount"
+           placeholder="Enter reward amount"
+           required>
+    <br><br>
+
+    <label for="required_time">Required Before</label><br>
+    <input type="datetime-local"
+           id="required_time"
+           name="required_time"
+           required>
+    <br><br>
+
+    <button type="submit">Post Request</button>
+    <button type="reset">Clear</button>
+
+</form>
+
+<hr>
+
+<p>
+    <a href="/student_dashboard">⬅ Back to Dashboard</a>
+</p>
+
+{% endblock %}

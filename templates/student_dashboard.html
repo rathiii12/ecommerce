@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}
+Student Dashboard - HostelHelp
+{% endblock %}
+
+{% block content %}
+
+<h2>Student Dashboard</h2>
+
+<p>Welcome, {{ username }}!</p>
+
+<hr>
+
+<h3>Quick Actions</h3>
+
+<ul>
+    <li><a href="/create_request">➕ Create New Request</a></li>
+    <li><a href="/my_requests">📋 My Requests</a></li>
+    <li><a href="/profile">👤 My Profile</a></li>
+    <li><a href="/feedback">⭐ Give Feedback</a></li>
+</ul>
+
+<hr>
+
+<h3>My Request Summary</h3>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>Request ID</th>
+        <th>Item</th>
+        <th>Reward (₹)</th>
+        <th>Status</th>
+    </tr>
+
+    <tr>
+        <td>101</td>
+        <td>Groceries</td>
+        <td>80</td>
+        <td>Pending</td>
+    </tr>
+
+    <tr>
+        <td>102</td>
+        <td>Birthday Cake</td>
+        <td>150</td>
+        <td>Accepted</td>
+    </tr>
+
+    <tr>
+        <td>103</td>
+        <td>Stationery</td>
+        <td>50</td>
+        <td>Completed</td>
+    </tr>
+
+</table>
+
+<hr>
+
+<h3>Recent Notifications</h3>
+
+<ul>
+    <li>Your grocery request is waiting for acceptance.</li>
+    <li>Your cake delivery has been accepted.</li>
+    <li>Your stationery request was completed successfully.</li>
+</ul>
+
+<hr>
+
+<h3>Account</h3>
+
+<a href="/profile">
+    <button>View Profile</button>
+</a>
+
+<a href="/logout">
+    <button>Logout</button>
+</a>
+
+{% endblock %}
