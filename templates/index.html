@@ -1,134 +1,387 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HostelHelp - Home</title>
-</head>
+{% extends "base.html" %}
 
-<body>
+{% block title %}Home{% endblock %}
 
-    <!-- Navigation Bar -->
-    <header>
-        <h1>HostelHelp</h1>
+{% block content %}
 
-        <nav>
-            <a href="/">Home</a> |
-            <a href="/login">Login</a> |
-            <a href="/register">Register</a> |
-            <a href="/about">About</a> |
-            <a href="/contact">Contact</a>
-        </nav>
+<!-- Hero Section -->
+<section class="hero">
 
-        <hr>
-    </header>
+    <div class="hero-text">
 
-    <!-- Hero Section -->
-    <section>
-
-        <h2>Welcome to HostelHelp</h2>
+        <h2>Campus Errand Management Made Easy</h2>
 
         <p>
-            HostelHelp is a platform that connects hostel students with
-            day scholars to complete daily errands quickly and safely.
+            HostelHelp connects hostel students with trusted day scholars
+            to buy groceries, medicines, food, stationery and much more.
         </p>
 
-        <button>Get Started</button>
-        <button>Login</button>
+        <div class="hero-buttons">
+            <a href="/register" class="btn">Get Started</a>
+            <a href="/login" class="btn secondary">Login</a>
+        </div>
 
-    </section>
+    </div>
 
-    <hr>
 
-    <!-- Features -->
-    <section>
+    <div class="hero-image">
 
-        <h2>Our Features</h2>
+        <img class="hero-img"
+        src="{{ url_for('static', filename='images/hero.png') }}"
+        alt="Hero">
 
-        <article>
-            <h3>Post Requests</h3>
-            <p>
-                Hostel students can post requests such as groceries,
-                food, stationery, medicines, cakes and more.
-            </p>
-        </article>
+    </div>
 
-        <article>
-            <h3>Accept Deliveries</h3>
-            <p>
-                Day scholars can browse available requests
-                and earn rewards by delivering items.
-            </p>
-        </article>
+</section>
 
-        <article>
-            <h3>Track Status</h3>
-            <p>
-                Track every request from Pending
-                to Accepted and Completed.
-            </p>
-        </article>
 
-    </section>
 
-    <hr>
+<!-- Services -->
 
-    <!-- How It Works -->
-    <section>
+<section class="services">
 
-        <h2>How HostelHelp Works</h2>
+<h2>Our Services</h2>
 
-        <ol>
-            <li>Hostel student creates a request.</li>
-            <li>Day scholar accepts the request.</li>
-            <li>Item is purchased and delivered.</li>
-            <li>Student confirms delivery.</li>
-            <li>Feedback and rating are submitted.</li>
-        </ol>
 
-    </section>
+<div class="service-container">
 
-    <hr>
 
-    <!-- Why Choose HostelHelp -->
-    <section>
+<div class="service-card">
 
-        <h2>Why Choose HostelHelp?</h2>
+<img class="service-img"
+src="{{ url_for('static', filename='images/service1.png') }}"
+alt="Groceries">
 
-        <ul>
-            <li>Easy to use</li>
-            <li>Fast delivery</li>
-            <li>Safe and secure</li>
-            <li>Affordable service</li>
-            <li>Student-friendly platform</li>
-        </ul>
+<h3>Groceries</h3>
 
-    </section>
+<p>
+Students can request groceries from nearby shops.
+</p>
 
-    <hr>
+</div>
 
-    <!-- Footer -->
-    <footer>
 
-        <p><strong>HostelHelp</strong></p>
 
-        <p>
-            Connecting Hostel Students and Day Scholars.
-        </p>
+<div class="service-card">
 
-        <p>
-            Email: support@hostelhelp.com
-        </p>
+<img class="service-img"
+src="{{ url_for('static', filename='images/service2.png') }}"
+alt="Medicines">
 
-        <p>
-            Phone: +91 9876543210
-        </p>
+<h3>Medicines</h3>
 
-        <p>
-            © 2026 HostelHelp. All Rights Reserved.
-        </p>
+<p>
+Emergency medicine delivery made simple.
+</p>
 
-    </footer>
+</div>
 
-</body>
-</html>
+
+
+
+<div class="service-card">
+
+<img class="service-img"
+src="{{ url_for('static', filename='images/service3.png') }}"
+alt="Food">
+
+<h3>Food Delivery</h3>
+
+<p>
+Order your favourite meals through day scholars.
+</p>
+
+</div>
+
+
+
+<div class="service-card">
+
+<img class="service-img"
+src="{{ url_for('static', filename='images/service4.png') }}"
+alt="Stationery">
+
+<h3>Stationery</h3>
+
+<p>
+Books, pens, records and study materials.
+</p>
+
+</div>
+
+
+
+<div class="service-card">
+
+<img class="service-img"
+src="{{ url_for('static', filename='images/service5.png') }}"
+alt="Birthday Cake">
+
+<h3>Birthday Cakes</h3>
+
+<p>
+Surprise your friends with birthday cakes.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+
+<!-- Roles -->
+
+<section class="roles">
+
+
+<h2>Who Can Use HostelHelp?</h2>
+
+
+<div class="role-container">
+
+
+
+<div class="role-card">
+
+
+<img class="profile-img"
+src="{{ url_for('static', filename='images/student.png') }}"
+alt="Student">
+
+
+<h3>Hostel Student</h3>
+
+
+<p>
+Create requests for groceries, food,
+medicines and stationery.
+</p>
+
+
+<a href="/student_dashboard" class="btn">
+Student Dashboard
+</a>
+
+
+</div>
+
+
+
+
+
+<div class="role-card">
+
+
+<img class="profile-img"
+src="{{ url_for('static', filename='images/dayscholar.png') }}"
+alt="Day Scholar">
+
+
+<h3>Day Scholar</h3>
+
+
+<p>
+Accept requests, deliver items and
+earn rewards.
+</p>
+
+
+<a href="/day_scholar_dashboard" class="btn">
+Day Scholar Dashboard
+</a>
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<!-- Why Choose -->
+
+<section class="about-home">
+
+
+<h2>Why Choose HostelHelp?</h2>
+
+
+<div class="about-grid">
+
+
+<div>
+
+<h3>⚡ Fast Delivery</h3>
+
+<p>
+Quick and reliable campus delivery.
+</p>
+
+</div>
+
+
+
+<div>
+
+<h3>🔒 Secure</h3>
+
+<p>
+Verified students and trusted helpers.
+</p>
+
+</div>
+
+
+
+
+<div>
+
+<h3>💰 Affordable</h3>
+
+<p>
+Low delivery charges for students.
+</p>
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<!-- How It Works -->
+
+
+<section class="how-it-works">
+
+
+<h2>How HostelHelp Works</h2>
+
+
+<div class="steps">
+
+
+<div class="step">
+
+<h3>1</h3>
+
+<p>Create Request</p>
+
+</div>
+
+
+
+<div class="step">
+
+<h3>2</h3>
+
+<p>Day Scholar Accepts</p>
+
+</div>
+
+
+
+<div class="step">
+
+<h3>3</h3>
+
+<p>Item Purchased</p>
+
+</div>
+
+
+
+
+<div class="step">
+
+<h3>4</h3>
+
+<p>Delivered</p>
+
+</div>
+
+
+
+<div class="step">
+
+<h3>5</h3>
+
+<p>Feedback</p>
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<!-- Contact -->
+
+
+<section class="contact-home">
+
+
+<h2>Need Help?</h2>
+
+
+<p>
+Email : support@hostelhelp.com
+</p>
+
+
+<p>
+Phone : +91 9876543210
+</p>
+
+
+</section>
+
+
+
+
+
+<!-- Footer -->
+
+
+<footer class="footer">
+
+
+<h3>HostelHelp</h3>
+
+
+<p>
+Connecting Hostel Students with Trusted Day Scholars.
+</p>
+
+
+<p>
+© 2026 HostelHelp. All Rights Reserved.
+</p>
+
+
+</footer>
+
+
+
+{% endblock %}
