@@ -6,469 +6,293 @@ Profile - HostelHelp
 
 {% block content %}
 
-<style>
-    .profile-page {
-        max-width: 1150px;
-        margin: 40px auto;
-        padding: 0 20px;
-    }
 
-    .profile-header {
-        background: linear-gradient(135deg, #5746e8, #7566ee);
-        color: white;
-        border-radius: 22px;
-        padding: 35px;
-        display: flex;
-        align-items: center;
-        gap: 25px;
-        margin-bottom: 25px;
-        box-shadow: 0 10px 28px rgba(87, 70, 232, 0.20);
-    }
+<!-- PROFILE HEADER -->
 
-    .profile-image {
-        width: 105px;
-        height: 105px;
-        border-radius: 50%;
-        object-fit: cover;
-        background: white;
-        padding: 5px;
-        border: 3px solid rgba(255,255,255,0.7);
-    }
+<div class="profile-header">
 
-    .profile-header h1 {
-        margin: 0 0 8px;
-        font-size: 30px;
-    }
+    <img
+        src="https://campusgo.s3.amazonaws.com/static/images/student.png"
+        alt="Profile Image"
+        class="profile-image"
+    >
 
-    .profile-header p {
-        margin: 5px 0;
-        opacity: 0.9;
-    }
 
-    .role-badge {
-        display: inline-block;
-        margin-top: 8px;
-        padding: 6px 13px;
-        border-radius: 20px;
-        background: rgba(255,255,255,0.18);
-        font-size: 13px;
-        font-weight: 600;
-    }
+    <div>
 
-    .stats-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 18px;
-        margin-bottom: 25px;
-    }
+        <h1>{{ user.name }}</h1>
 
-    .stat-box {
-        background: white;
-        border-radius: 16px;
-        padding: 23px;
-        text-align: center;
-        box-shadow: 0 7px 22px rgba(0,0,0,0.07);
-    }
+        <p>📧 {{ user.email }}</p>
 
-    .stat-icon {
-        font-size: 25px;
-    }
-
-    .stat-box h2 {
-        margin: 8px 0 4px;
-        color: #5746e8;
-        font-size: 27px;
-    }
-
-    .stat-box p {
-        margin: 0;
-        color: #777;
-        font-size: 13px;
-    }
-
-    .profile-layout {
-        display: grid;
-        grid-template-columns: 1.5fr 1fr;
-        gap: 25px;
-    }
-
-    .profile-card {
-        background: white;
-        border-radius: 18px;
-        padding: 28px;
-        margin-bottom: 25px;
-        box-shadow: 0 7px 22px rgba(0,0,0,0.07);
-    }
-
-    .profile-card h2 {
-        margin-top: 0;
-        color: #29245c;
-        font-size: 22px;
-    }
-
-    .details-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 15px;
-    }
-
-    .detail-box {
-        background: #fafaff;
-        border: 1px solid #e8e6f5;
-        border-radius: 11px;
-        padding: 15px;
-    }
-
-    .detail-label {
-        color: #888;
-        font-size: 12px;
-        margin-bottom: 5px;
-    }
-
-    .detail-value {
-        color: #29245c;
-        font-weight: 600;
-        word-break: break-word;
-    }
-
-    .action-card {
-        background: white;
-        border-radius: 16px;
-        padding: 22px;
-        margin-bottom: 15px;
-        border: 1px solid #eeeeee;
-    }
-
-    .action-card h3 {
-        margin: 0 0 7px;
-        color: #29245c;
-    }
-
-    .action-card p {
-        color: #777;
-        font-size: 13px;
-        line-height: 1.5;
-        margin-bottom: 15px;
-    }
-
-    .action-btn {
-        display: inline-block;
-        text-decoration: none;
-        border-radius: 9px;
-        padding: 11px 18px;
-        font-size: 14px;
-        font-weight: 600;
-        background: #5746e8;
-        color: white;
-    }
-
-    .action-btn:hover {
-        background: #4635d0;
-    }
-
-    .warning-btn {
-        background: #f0a500;
-    }
-
-    .warning-btn:hover {
-        background: #d99100;
-    }
-
-    .danger-btn {
-        background: #e04b4b;
-    }
-
-    .danger-btn:hover {
-        background: #c93b3b;
-    }
-
-    .back-btn {
-        display: inline-block;
-        text-decoration: none;
-        color: #5746e8;
-        background: #f1efff;
-        padding: 11px 18px;
-        border-radius: 9px;
-        font-weight: 600;
-        margin-top: 5px;
-    }
-
-    @media (max-width: 900px) {
-        .stats-grid {
-            grid-template-columns: 1fr 1fr;
-        }
-
-        .profile-layout {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    @media (max-width: 600px) {
-        .profile-header {
-            flex-direction: column;
-            text-align: center;
-        }
-
-        .stats-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .details-grid {
-            grid-template-columns: 1fr;
-        }
-    }
-</style>
-
-
-<div class="profile-page">
-
-    <!-- PROFILE HEADER -->
-
-    <div class="profile-header">
-
-        <img
-            src="{{ url_for('static', filename='images/student.png') }}"
-            alt="Profile Image"
-            class="profile-image"
-        >
-
-        <div>
-
-            <h1>{{ user.name }}</h1>
-
-            <p>📧 {{ user.email }}</p>
-
-            <span class="role-badge">
-                👤 {{ user.role }}
-            </span>
-
-        </div>
-
-    </div>
-
-
-    <!-- STATISTICS -->
-
-    <div class="stats-grid">
-
-        <div class="stat-box">
-
-            <div class="stat-icon">📋</div>
-
-            <h2>{{ total_requests }}</h2>
-
-            <p>Total Requests</p>
-
-        </div>
-
-
-        <div class="stat-box">
-
-            <div class="stat-icon">✅</div>
-
-            <h2>{{ completed_requests }}</h2>
-
-            <p>Completed Requests</p>
-
-        </div>
-
-
-        <div class="stat-box">
-
-            <div class="stat-icon">🚀</div>
-
-            <h2>{{ accepted_tasks }}</h2>
-
-            <p>Accepted Tasks</p>
-
-        </div>
-
-
-        <div class="stat-box">
-
-            <div class="stat-icon">💰</div>
-
-            <h2>₹{{ total_rewards }}</h2>
-
-            <p>Rewards Earned</p>
-
-        </div>
-
-    </div>
-
-
-    <!-- MAIN CONTENT -->
-
-    <div class="profile-layout">
-
-
-        <!-- PERSONAL INFORMATION -->
-
-        <div class="profile-card">
-
-            <h2>👤 Personal Information</h2>
-
-            <div class="details-grid">
-
-                <div class="detail-box">
-
-                    <div class="detail-label">
-                        Full Name
-                    </div>
-
-                    <div class="detail-value">
-                        {{ user.name }}
-                    </div>
-
-                </div>
-
-
-                <div class="detail-box">
-
-                    <div class="detail-label">
-                        Email Address
-                    </div>
-
-                    <div class="detail-value">
-                        {{ user.email }}
-                    </div>
-
-                </div>
-
-
-                <div class="detail-box">
-
-                    <div class="detail-label">
-                        Phone Number
-                    </div>
-
-                    <div class="detail-value">
-                        {{ user.phone }}
-                    </div>
-
-                </div>
-
-
-                <div class="detail-box">
-
-                    <div class="detail-label">
-                        Department
-                    </div>
-
-                    <div class="detail-value">
-                        {{ user.department }}
-                    </div>
-
-                </div>
-
-
-                <div class="detail-box">
-
-                    <div class="detail-label">
-                        Year
-                    </div>
-
-                    <div class="detail-value">
-                        Year {{ user.year }}
-                    </div>
-
-                </div>
-
-
-                <div class="detail-box">
-
-                    <div class="detail-label">
-                        College ID
-                    </div>
-
-                    <div class="detail-value">
-                        {{ user.college_id }}
-                    </div>
-
-                </div>
-
-
-            </div>
-
-        </div>
-
-
-        <!-- ACTIONS -->
-
-        <div>
-
-            <div class="profile-card">
-
-                <h2>⚙️ Account Settings</h2>
-
-
-                <div class="action-card">
-
-                    <h3>✏️ Edit Profile</h3>
-
-                    <p>
-                        Update your personal information and profile details.
-                    </p>
-
-                    <a
-                        href="/edit_profile"
-                        class="action-btn"
-                    >
-                        Edit Profile
-                    </a>
-
-                </div>
-
-
-                <div class="action-card">
-
-                    <h3>🔐 Change Password</h3>
-
-                    <p>
-                        Update your account password to keep your account secure.
-                    </p>
-
-                    <a
-                        href="/change_password"
-                        class="action-btn warning-btn"
-                    >
-                        Change Password
-                    </a>
-
-                </div>
-
-
-                <div class="action-card">
-
-                    <h3>🚪 Logout</h3>
-
-                    <p>
-                        Securely sign out from your HostelHelp account.
-                    </p>
-
-                    <a
-                        href="/logout"
-                        class="action-btn danger-btn"
-                    >
-                        Logout
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <a
-                href="/student_dashboard"
-                class="back-btn"
-            >
-                ← Back to Dashboard
-            </a>
-
-        </div>
+        <span class="role-badge">
+            👤 {{ user.role }}
+        </span>
 
     </div>
 
 </div>
+
+
+
+<!-- STATISTICS -->
+
+<div class="stats-grid">
+
+
+    <div class="stat-box">
+
+        <div class="stat-icon">
+            📋
+        </div>
+
+        <h2>{{ total_requests }}</h2>
+
+        <p>Total Requests</p>
+
+    </div>
+
+
+
+    <div class="stat-box">
+
+        <div class="stat-icon">
+            ✅
+        </div>
+
+        <h2>{{ completed_requests }}</h2>
+
+        <p>Completed Requests</p>
+
+    </div>
+
+
+
+    <div class="stat-box">
+
+        <div class="stat-icon">
+            🚀
+        </div>
+
+        <h2>{{ accepted_tasks }}</h2>
+
+        <p>Accepted Tasks</p>
+
+    </div>
+
+
+
+    <div class="stat-box">
+
+        <div class="stat-icon">
+            💰
+        </div>
+
+        <h2>₹{{ total_rewards }}</h2>
+
+        <p>Rewards Earned</p>
+
+    </div>
+
+
+</div>
+
+
+
+
+<!-- MAIN CONTENT -->
+
+<div class="profile-layout">
+
+
+
+    <!-- PERSONAL INFORMATION -->
+
+    <div class="profile-card">
+
+
+        <h2>👤 Personal Information</h2>
+
+
+        <div class="details-grid">
+
+
+            <div class="detail-box">
+
+                <div class="detail-label">
+                    Full Name
+                </div>
+
+                <div class="detail-value">
+                    {{ user.name }}
+                </div>
+
+            </div>
+
+
+
+            <div class="detail-box">
+
+                <div class="detail-label">
+                    Email Address
+                </div>
+
+                <div class="detail-value">
+                    {{ user.email }}
+                </div>
+
+            </div>
+
+
+
+            <div class="detail-box">
+
+                <div class="detail-label">
+                    Phone Number
+                </div>
+
+                <div class="detail-value">
+                    {{ user.phone }}
+                </div>
+
+            </div>
+
+
+
+            <div class="detail-box">
+
+                <div class="detail-label">
+                    Department
+                </div>
+
+                <div class="detail-value">
+                    {{ user.department }}
+                </div>
+
+            </div>
+
+
+
+            <div class="detail-box">
+
+                <div class="detail-label">
+                    Year
+                </div>
+
+                <div class="detail-value">
+                    Year {{ user.year }}
+                </div>
+
+            </div>
+
+
+
+            <div class="detail-box">
+
+                <div class="detail-label">
+                    College ID
+                </div>
+
+                <div class="detail-value">
+                    {{ user.college_id }}
+                </div>
+
+            </div>
+
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- ACTIONS -->
+
+
+    <div>
+
+
+        <div class="profile-card">
+
+
+            <h2>⚙️ Account Settings</h2>
+
+
+
+            <div class="action-card">
+
+                <h3>✏️ Edit Profile</h3>
+
+                <p>
+                    Update your personal information and profile details.
+                </p>
+
+                <a href="/edit_profile"
+                   class="action-btn">
+                    Edit Profile
+                </a>
+
+            </div>
+
+
+
+
+
+            <div class="action-card">
+
+                <h3>🔐 Change Password</h3>
+
+                <p>
+                    Update your account password to keep your account secure.
+                </p>
+
+                <a href="/change_password"
+                   class="action-btn warning-btn">
+                    Change Password
+                </a>
+
+            </div>
+
+
+
+
+
+            <div class="action-card">
+
+                <h3>🚪 Logout</h3>
+
+                <p>
+                    Securely sign out from your HostelHelp account.
+                </p>
+
+                <a href="/logout"
+                   class="action-btn danger-btn">
+                    Logout
+                </a>
+
+            </div>
+
+
+
+        </div>
+
+
+
+        <a href="/student_dashboard"
+           class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+
+
+    </div>
+
+
+
+</div>
+
 
 {% endblock %}
