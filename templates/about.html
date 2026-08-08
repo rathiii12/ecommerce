@@ -6,97 +6,405 @@ About - HostelHelp
 
 {% block content %}
 
-<h2>About HostelHelp</h2>
+<style>
+    .about-page {
+        max-width: 1150px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
 
-<hr>
+    .about-hero {
+        background: linear-gradient(135deg, #5746e8, #7465ee);
+        color: white;
+        border-radius: 22px;
+        padding: 45px;
+        text-align: center;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 30px rgba(87, 70, 232, 0.20);
+    }
 
-<h3>Project Overview</h3>
+    .about-hero h1 {
+        margin: 0;
+        font-size: 38px;
+    }
 
-<p>
-    HostelHelp is a web-based platform designed to connect hostel students
-    with day scholars. It helps hostel students get essential items like
-    groceries, food, medicines, stationery, birthday cakes, and other
-    necessities without leaving the campus.
-</p>
+    .about-hero p {
+        margin: 12px auto 0;
+        max-width: 750px;
+        line-height: 1.7;
+        font-size: 16px;
+    }
 
-<hr>
+    .about-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 25px;
+    }
 
-<h3>Our Mission</h3>
+    .about-card {
+        background: white;
+        border-radius: 18px;
+        padding: 28px;
+        margin-bottom: 25px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+    }
 
-<p>
-    Our mission is to make hostel life easier by providing a safe,
-    reliable, and student-friendly errand service through the support
-    of day scholars.
-</p>
+    .about-card h2 {
+        color: #29245c;
+        margin-top: 0;
+        font-size: 23px;
+    }
 
-<hr>
+    .about-card p {
+        color: #555;
+        line-height: 1.8;
+        font-size: 15px;
+    }
 
-<h3>Key Features</h3>
+    .mission-card {
+        border-left: 5px solid #5746e8;
+        background: #f7f6ff;
+    }
 
-<ul>
-    <li>Student Registration and Login</li>
-    <li>Day Scholar Registration and Login</li>
-    <li>Create Errand Requests</li>
-    <li>Browse and Accept Requests</li>
-    <li>Track Request Status</li>
-    <li>Profile Management</li>
-    <li>Feedback and Rating System</li>
-</ul>
+    .feature-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        padding: 0;
+        list-style: none;
+    }
 
-<hr>
+    .feature-list li {
+        background: #fafaff;
+        border: 1px solid #e7e5f7;
+        padding: 14px;
+        border-radius: 10px;
+        color: #3e386f;
+        font-weight: 500;
+    }
 
-<h3>Technologies Used</h3>
+    .feature-list li::before {
+        content: "✓";
+        color: #5746e8;
+        font-weight: bold;
+        margin-right: 8px;
+    }
 
-<table border="1" cellpadding="10">
+    .tech-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        overflow: hidden;
+        border-radius: 10px;
+    }
 
-<tr>
-    <th>Technology</th>
-    <th>Purpose</th>
-</tr>
+    .tech-table th {
+        background: #5746e8;
+        color: white;
+        padding: 14px;
+        text-align: left;
+    }
 
-<tr>
-    <td>HTML</td>
-    <td>Web Page Structure</td>
-</tr>
+    .tech-table td {
+        padding: 13px 14px;
+        border-bottom: 1px solid #eeeeee;
+        color: #555;
+    }
 
-<tr>
-    <td>CSS</td>
-    <td>Styling</td>
-</tr>
+    .tech-table tr:nth-child(even) {
+        background: #f8f8ff;
+    }
 
-<tr>
-    <td>JavaScript</td>
-    <td>Client-side Interaction</td>
-</tr>
+    .team-card {
+        background: linear-gradient(135deg, #f6f4ff, #ffffff);
+    }
 
-<tr>
-    <td>Python Flask</td>
-    <td>Backend Development</td>
-</tr>
+    .team-item {
+        padding: 12px 0;
+        border-bottom: 1px solid #eeeeee;
+        color: #555;
+    }
 
-<tr>
-    <td>MySQL</td>
-    <td>Database Management</td>
-</tr>
+    .team-item:last-child {
+        border-bottom: none;
+    }
 
-</table>
+    .team-item strong {
+        color: #29245c;
+    }
 
-<hr>
+    .side-card {
+        background: white;
+        border-radius: 18px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+    }
 
-<h3>Project Team</h3>
+    .side-card h2 {
+        color: #5746e8;
+        margin-top: 0;
+    }
 
-<p><strong>Project Name:</strong> HostelHelp</p>
+    .stat-box {
+        background: #f7f6ff;
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 12px;
+        text-align: center;
+    }
 
-<p><strong>Developed By:</strong> Suvetha & Rathi Meena</p>
+    .stat-box .number {
+        display: block;
+        font-size: 26px;
+        font-weight: bold;
+        color: #5746e8;
+    }
 
-<p><strong>Department:</strong> Computer Science and Engineering</p>
+    .stat-box span {
+        color: #666;
+        font-size: 14px;
+    }
 
-<p><strong>College:</strong> Kings College of Engineering</p>
+    .back-btn {
+        display: inline-block;
+        background: #5746e8;
+        color: white;
+        text-decoration: none;
+        padding: 13px 25px;
+        border-radius: 10px;
+        font-weight: 600;
+        margin-top: 5px;
+    }
 
-<hr>
+    .back-btn:hover {
+        background: #4635d0;
+    }
 
-<a href="/">
-    <button>Back to Home</button>
-</a>
+    @media (max-width: 800px) {
+        .about-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .feature-list {
+            grid-template-columns: 1fr;
+        }
+
+        .about-hero {
+            padding: 30px 20px;
+        }
+
+        .about-hero h1 {
+            font-size: 30px;
+        }
+    }
+</style>
+
+
+<div class="about-page">
+
+    <!-- HERO -->
+
+    <div class="about-hero">
+
+        <h1>🏠 About HostelHelp</h1>
+
+        <p>
+            Making hostel life easier by connecting hostel students
+            with helpful day scholars for everyday errands.
+        </p>
+
+    </div>
+
+
+    <div class="about-grid">
+
+        <!-- LEFT SIDE -->
+
+        <div>
+
+            <!-- PROJECT OVERVIEW -->
+
+            <div class="about-card">
+
+                <h2>📋 Project Overview</h2>
+
+                <p>
+                    HostelHelp is a web-based platform designed to connect
+                    hostel students with day scholars. It helps hostel
+                    students get essential items like groceries, food,
+                    medicines, stationery, birthday cakes, and other
+                    necessities without leaving the campus.
+                </p>
+
+            </div>
+
+
+            <!-- MISSION -->
+
+            <div class="about-card mission-card">
+
+                <h2>🎯 Our Mission</h2>
+
+                <p>
+                    Our mission is to make hostel life easier by providing
+                    a safe, reliable, and student-friendly errand service
+                    through the support of day scholars.
+                </p>
+
+            </div>
+
+
+            <!-- FEATURES -->
+
+            <div class="about-card">
+
+                <h2>✨ Key Features</h2>
+
+                <ul class="feature-list">
+
+                    <li>Student Registration and Login</li>
+
+                    <li>Day Scholar Registration and Login</li>
+
+                    <li>Create Errand Requests</li>
+
+                    <li>Browse and Accept Requests</li>
+
+                    <li>Track Request Status</li>
+
+                    <li>Profile Management</li>
+
+                    <li>Feedback and Rating System</li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- TECHNOLOGIES -->
+
+            <div class="about-card">
+
+                <h2>💻 Technologies Used</h2>
+
+                <table class="tech-table">
+
+                    <tr>
+                        <th>Technology</th>
+                        <th>Purpose</th>
+                    </tr>
+
+                    <tr>
+                        <td>HTML</td>
+                        <td>Web Page Structure</td>
+                    </tr>
+
+                    <tr>
+                        <td>CSS</td>
+                        <td>Styling and User Interface</td>
+                    </tr>
+
+                    <tr>
+                        <td>JavaScript</td>
+                        <td>Client-side Interaction</td>
+                    </tr>
+
+                    <tr>
+                        <td>Python Flask</td>
+                        <td>Backend Development</td>
+                    </tr>
+
+                    <tr>
+                        <td>SQLite</td>
+                        <td>Database Management</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div>
+
+            <!-- PROJECT STATS -->
+
+            <div class="side-card">
+
+                <h2>🚀 HostelHelp</h2>
+
+                <div class="stat-box">
+                    <span class="number">24/7</span>
+                    <span>Easy Access</span>
+                </div>
+
+                <div class="stat-box">
+                    <span class="number">2</span>
+                    <span>User Types</span>
+                </div>
+
+                <div class="stat-box">
+                    <span class="number">7+</span>
+                    <span>Key Features</span>
+                </div>
+
+            </div>
+
+
+            <!-- TEAM -->
+
+            <div class="side-card team-card">
+
+                <h2>👩‍💻 Project Team</h2>
+
+                <div class="team-item">
+                    <strong>Project Name</strong><br>
+                    HostelHelp
+                </div>
+
+                <div class="team-item">
+                    <strong>Developed By</strong><br>
+                    Suvetha & Rathi Meena
+                </div>
+
+                <div class="team-item">
+                    <strong>Department</strong><br>
+                    Computer Science and Engineering
+                </div>
+
+                <div class="team-item">
+                    <strong>College</strong><br>
+                    Kings College of Engineering
+                </div>
+
+            </div>
+
+
+            <!-- BACK -->
+
+            <div class="side-card">
+
+                <h2>💜 Thank You!</h2>
+
+                <p>
+                    Thank you for using HostelHelp. We aim to make
+                    campus life simpler, faster, and more convenient.
+                </p>
+
+                <a href="/" class="back-btn">
+                    ← Back to Home
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock %}

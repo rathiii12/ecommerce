@@ -1,387 +1,386 @@
 {% extends "base.html" %}
 
-{% block title %}Home{% endblock %}
+{% block title %}
+Home - HostelHelp
+{% endblock %}
 
 {% block content %}
 
-<!-- Hero Section -->
-<section class="hero">
+<style>
 
-    <div class="hero-text">
+    .home-container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 50px 25px;
+    }
 
-        <h2>Campus Errand Management Made Easy</h2>
+    /* HERO */
 
-        <p>
-            HostelHelp connects hostel students with trusted day scholars
-            to buy groceries, medicines, food, stationery and much more.
-        </p>
+    .hero-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 45px;
 
-        <div class="hero-buttons">
-            <a href="/register" class="btn">Get Started</a>
-            <a href="/login" class="btn secondary">Login</a>
+        background: linear-gradient(
+            135deg,
+            #5746e8,
+            #7659f5
+        );
+
+        border-radius: 25px;
+        padding: 55px;
+
+        color: white;
+    }
+
+    .hero-text h1 {
+        font-size: 45px;
+        margin-bottom: 15px;
+    }
+
+    .hero-text p {
+        font-size: 17px;
+        line-height: 1.7;
+        opacity: 0.95;
+    }
+
+    .hero-buttons {
+        margin-top: 25px;
+    }
+
+    .hero-buttons a {
+        display: inline-block;
+        padding: 13px 25px;
+        border-radius: 10px;
+        text-decoration: none;
+        margin-right: 10px;
+        font-weight: 600;
+    }
+
+    .btn-primary {
+        background: white;
+        color: #5746e8;
+    }
+
+    .btn-secondary {
+        border: 1px solid white;
+        color: white;
+    }
+
+    .hero-image img {
+        width: 100%;
+        max-width: 500px;
+        display: block;
+        margin: auto;
+        border-radius: 15px;
+    }
+
+
+    /* SERVICES */
+
+    .services-section {
+        padding: 70px 0;
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: 32px;
+        color: #29245c;
+        margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+        text-align: center;
+        color: #777;
+        margin-bottom: 40px;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .service-card {
+        background: white;
+
+        border-radius: 18px;
+
+        padding: 20px;
+
+        text-align: center;
+
+        box-shadow:
+            0 8px 25px rgba(0,0,0,0.08);
+
+        transition: 0.3s;
+    }
+
+    .service-card:hover {
+        transform: translateY(-6px);
+    }
+
+    .service-card img {
+        width: 100%;
+        height: 190px;
+
+        object-fit: contain;
+
+        border-radius: 14px;
+
+        margin-bottom: 15px;
+    }
+
+    .service-card h3 {
+        color: #29245c;
+        margin-bottom: 8px;
+    }
+
+    .service-card p {
+        color: #777;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+
+        .hero-section {
+            grid-template-columns: 1fr;
+            text-align: center;
+            padding: 35px;
+        }
+
+        .services-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 600px) {
+
+        .services-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-text h1 {
+            font-size: 32px;
+        }
+
+    }
+
+</style>
+
+
+<div class="home-container">
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero-section">
+
+
+        <div class="hero-text">
+
+            <h1>
+                Campus Errands,
+                Made Easy.
+            </h1>
+
+            <p>
+                HostelHelp connects hostel students
+                with trusted day scholars to get
+                groceries, food, medicines,
+                stationery and more.
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <a
+                    href="/register"
+                    class="btn-primary"
+                >
+                    Get Started →
+                </a>
+
+                <a
+                    href="/login"
+                    class="btn-secondary"
+                >
+                    Login
+                </a>
+
+            </div>
+
         </div>
 
-    </div>
 
+        <div class="hero-image">
 
-    <div class="hero-image">
+            <img
+                src="{{ url_for('static', filename='images/hero.png') }}"
+                alt="HostelHelp"
+            >
 
-        <img class="hero-img"
-        src="{{ url_for('static', filename='images/hero.png') }}"
-        alt="Hero">
+        </div>
 
-    </div>
+    </section>
 
-</section>
 
 
+    <!-- ================= SERVICES ================= -->
 
-<!-- Services -->
+    <section class="services-section">
 
-<section class="services">
 
-<h2>Our Services</h2>
+        <h2 class="section-title">
+            Our Services
+        </h2>
 
+        <p class="section-subtitle">
+            Everything you need, delivered conveniently
+            within your campus.
+        </p>
 
-<div class="service-container">
 
+        <div class="services-grid">
 
-<div class="service-card">
 
-<img class="service-img"
-src="{{ url_for('static', filename='images/service1.png') }}"
-alt="Groceries">
+            <!-- SERVICE 1 -->
 
-<h3>Groceries</h3>
+            <div class="service-card">
 
-<p>
-Students can request groceries from nearby shops.
-</p>
+                <img
+                    src="{{ url_for('static', filename='images/service1.png') }}"
+                    alt="Groceries"
+                >
 
-</div>
+                <h3>
+                    Groceries
+                </h3>
 
+                <p>
+                    Get daily essentials, snacks,
+                    beverages and groceries delivered
+                    to your hostel.
+                </p>
 
+            </div>
 
-<div class="service-card">
 
-<img class="service-img"
-src="{{ url_for('static', filename='images/service2.png') }}"
-alt="Medicines">
+            <!-- SERVICE 2 -->
 
-<h3>Medicines</h3>
+            <div class="service-card">
 
-<p>
-Emergency medicine delivery made simple.
-</p>
+                <img
+                    src="{{ url_for('static', filename='images/service2.png') }}"
+                    alt="Food"
+                >
 
-</div>
+                <h3>
+                    Food & Snacks
+                </h3>
 
+                <p>
+                    Order food, snacks and other
+                    delicious items from nearby shops.
+                </p>
 
+            </div>
 
 
-<div class="service-card">
+            <!-- SERVICE 3 -->
 
-<img class="service-img"
-src="{{ url_for('static', filename='images/service3.png') }}"
-alt="Food">
+            <div class="service-card">
 
-<h3>Food Delivery</h3>
+                <img
+                    src="{{ url_for('static', filename='images/service3.png') }}"
+                    alt="Medicine"
+                >
 
-<p>
-Order your favourite meals through day scholars.
-</p>
+                <h3>
+                    Medicines
+                </h3>
 
-</div>
+                <p>
+                    Get essential medicines and
+                    health-related products when needed.
+                </p>
 
+            </div>
 
 
-<div class="service-card">
+            <!-- SERVICE 4 -->
 
-<img class="service-img"
-src="{{ url_for('static', filename='images/service4.png') }}"
-alt="Stationery">
+            <div class="service-card">
 
-<h3>Stationery</h3>
+                <img
+                    src="{{ url_for('static', filename='images/service4.png') }}"
+                    alt="Stationery"
+                >
 
-<p>
-Books, pens, records and study materials.
-</p>
+                <h3>
+                    Notes & Stationery
+                </h3>
 
-</div>
+                <p>
+                    Get notebooks, pens, books and
+                    other academic essentials.
+                </p>
 
+            </div>
 
 
-<div class="service-card">
+            <!-- SERVICE 5 -->
 
-<img class="service-img"
-src="{{ url_for('static', filename='images/service5.png') }}"
-alt="Birthday Cake">
+            <div class="service-card">
 
-<h3>Birthday Cakes</h3>
+                <img
+                    src="{{ url_for('static', filename='images/service5.png') }}"
+                    alt="Birthday"
+                >
 
-<p>
-Surprise your friends with birthday cakes.
-</p>
+                <h3>
+                    Cakes & Gifts
+                </h3>
 
-</div>
+                <p>
+                    Order birthday cakes, gifts and
+                    special items for your friends.
+                </p>
 
+            </div>
 
-</div>
 
-</section>
+            <!-- EXTRA SERVICE -->
 
+            <div class="service-card">
 
+                <img
+                    src="{{ url_for('static', filename='images/student.png') }}"
+                    alt="Student Services"
+                >
 
+                <h3>
+                    Student Essentials
+                </h3>
 
-<!-- Roles -->
+                <p>
+                    Make your campus life easier with
+                    quick and convenient errand support.
+                </p>
 
-<section class="roles">
+            </div>
 
 
-<h2>Who Can Use HostelHelp?</h2>
+        </div>
 
-
-<div class="role-container">
-
-
-
-<div class="role-card">
-
-
-<img class="profile-img"
-src="{{ url_for('static', filename='images/student.png') }}"
-alt="Student">
-
-
-<h3>Hostel Student</h3>
-
-
-<p>
-Create requests for groceries, food,
-medicines and stationery.
-</p>
-
-
-<a href="/student_dashboard" class="btn">
-Student Dashboard
-</a>
-
-
-</div>
-
-
-
-
-
-<div class="role-card">
-
-
-<img class="profile-img"
-src="{{ url_for('static', filename='images/dayscholar.png') }}"
-alt="Day Scholar">
-
-
-<h3>Day Scholar</h3>
-
-
-<p>
-Accept requests, deliver items and
-earn rewards.
-</p>
-
-
-<a href="/day_scholar_dashboard" class="btn">
-Day Scholar Dashboard
-</a>
+    </section>
 
 
 </div>
-
-
-
-</div>
-
-
-</section>
-
-
-
-
-
-<!-- Why Choose -->
-
-<section class="about-home">
-
-
-<h2>Why Choose HostelHelp?</h2>
-
-
-<div class="about-grid">
-
-
-<div>
-
-<h3>⚡ Fast Delivery</h3>
-
-<p>
-Quick and reliable campus delivery.
-</p>
-
-</div>
-
-
-
-<div>
-
-<h3>🔒 Secure</h3>
-
-<p>
-Verified students and trusted helpers.
-</p>
-
-</div>
-
-
-
-
-<div>
-
-<h3>💰 Affordable</h3>
-
-<p>
-Low delivery charges for students.
-</p>
-
-</div>
-
-
-</div>
-
-
-</section>
-
-
-
-
-
-<!-- How It Works -->
-
-
-<section class="how-it-works">
-
-
-<h2>How HostelHelp Works</h2>
-
-
-<div class="steps">
-
-
-<div class="step">
-
-<h3>1</h3>
-
-<p>Create Request</p>
-
-</div>
-
-
-
-<div class="step">
-
-<h3>2</h3>
-
-<p>Day Scholar Accepts</p>
-
-</div>
-
-
-
-<div class="step">
-
-<h3>3</h3>
-
-<p>Item Purchased</p>
-
-</div>
-
-
-
-
-<div class="step">
-
-<h3>4</h3>
-
-<p>Delivered</p>
-
-</div>
-
-
-
-<div class="step">
-
-<h3>5</h3>
-
-<p>Feedback</p>
-
-</div>
-
-
-
-</div>
-
-
-</section>
-
-
-
-
-
-<!-- Contact -->
-
-
-<section class="contact-home">
-
-
-<h2>Need Help?</h2>
-
-
-<p>
-Email : support@hostelhelp.com
-</p>
-
-
-<p>
-Phone : +91 9876543210
-</p>
-
-
-</section>
-
-
-
-
-
-<!-- Footer -->
-
-
-<footer class="footer">
-
-
-<h3>HostelHelp</h3>
-
-
-<p>
-Connecting Hostel Students with Trusted Day Scholars.
-</p>
-
-
-<p>
-© 2026 HostelHelp. All Rights Reserved.
-</p>
-
-
-</footer>
-
-
 
 {% endblock %}

@@ -4,310 +4,593 @@
 Day Scholar Dashboard - HostelHelp
 {% endblock %}
 
-
 {% block content %}
 
+<style>
+    .dashboard-page {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
 
-<!-- Welcome Banner -->
+    /* WELCOME */
 
-<section class="welcome-box">
+    .welcome-card {
+        background: linear-gradient(135deg, #5746e8, #7566ee);
+        color: white;
+        padding: 35px;
+        border-radius: 22px;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 28px rgba(87, 70, 232, 0.20);
+    }
 
-    <div>
+    .welcome-card h1 {
+        margin: 0 0 8px;
+        font-size: 30px;
+    }
 
-        <h2>
-            Welcome Back, {{ username }} 👋
-        </h2>
+    .welcome-card p {
+        margin: 0;
+        opacity: 0.9;
+        line-height: 1.6;
+    }
+
+    /* STATS */
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .stat-box {
+        background: white;
+        padding: 22px;
+        border-radius: 16px;
+        text-align: center;
+        box-shadow: 0 7px 22px rgba(0, 0, 0, 0.07);
+    }
+
+    .stat-icon {
+        font-size: 25px;
+    }
+
+    .stat-box h2 {
+        margin: 8px 0 4px;
+        color: #5746e8;
+        font-size: 27px;
+    }
+
+    .stat-box p {
+        margin: 0;
+        color: #777;
+        font-size: 13px;
+    }
+
+    /* QUICK ACTIONS */
+
+    .section-title {
+        color: #29245c;
+        font-size: 22px;
+        margin: 30px 0 18px;
+    }
+
+    .action-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-bottom: 30px;
+    }
+
+    .dashboard-card {
+        background: white;
+        padding: 23px;
+        border-radius: 16px;
+        box-shadow: 0 7px 22px rgba(0,0,0,0.07);
+        transition: 0.2s;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .card-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 13px;
+        background: #f0eeff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+
+    .dashboard-card h3 {
+        margin: 0 0 8px;
+        color: #29245c;
+        font-size: 17px;
+    }
+
+    .dashboard-card p {
+        color: #777;
+        font-size: 13px;
+        line-height: 1.6;
+        min-height: 42px;
+    }
+
+    .dashboard-btn {
+        display: inline-block;
+        padding: 10px 15px;
+        border-radius: 9px;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        background: #5746e8;
+        color: white;
+    }
+
+    .dashboard-btn:hover {
+        background: #4635d0;
+    }
+
+    .success-btn {
+        background: #18864b;
+        color: white;
+    }
+
+    .success-btn:hover {
+        background: #126d3b;
+    }
+
+    .warning-btn {
+        background: #f0a500;
+        color: white;
+    }
+
+    .warning-btn:hover {
+        background: #d99100;
+    }
+
+    /* REQUESTS */
+
+    .requests-section {
+        background: white;
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+    }
+
+    .requests-section h2 {
+        margin-top: 0;
+        color: #29245c;
+    }
+
+    .requests-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 20px;
+    }
+
+    .request-card {
+        border: 1px solid #e7e5f2;
+        border-radius: 14px;
+        padding: 20px;
+        background: #fafaff;
+    }
+
+    .request-card h3 {
+        margin: 0 0 14px;
+        color: #29245c;
+    }
+
+    .request-info {
+        margin: 8px 0;
+        color: #666;
+        font-size: 13px;
+    }
+
+    .request-info strong {
+        color: #40377d;
+    }
+
+    .reward {
+        color: #18864b;
+        font-weight: 700;
+        font-size: 16px;
+    }
+
+    .status {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 6px 12px;
+        border-radius: 20px;
+        background: #fff5df;
+        color: #a66a00;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .request-action {
+        margin-top: 15px;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 50px 20px;
+        color: #777;
+    }
+
+    .empty-icon {
+        font-size: 50px;
+        margin-bottom: 10px;
+    }
+
+    .empty-state h3 {
+        color: #29245c;
+        margin: 5px 0 8px;
+    }
+
+    .browse-btn {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 11px 18px;
+        border-radius: 9px;
+        background: #5746e8;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    @media (max-width: 950px) {
+        .stats-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .action-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .requests-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .stats-grid,
+        .action-grid,
+        .requests-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .welcome-card {
+            padding: 28px 22px;
+        }
+
+        .welcome-card h1 {
+            font-size: 26px;
+        }
+    }
+</style>
+
+
+<div class="dashboard-page">
+
+    <!-- WELCOME -->
+
+    <div class="welcome-card">
+
+        <h1>
+            👋 Welcome Back, {{ username }}
+        </h1>
 
         <p>
-            Manage student requests, complete deliveries
-            and earn rewards easily.
+            Manage student requests, complete deliveries,
+            and earn rewards easily with HostelHelp.
         </p>
 
     </div>
 
-</section>
+
+    <!-- STATISTICS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-box">
+
+            <div class="stat-icon">
+                📋
+            </div>
+
+            <h2>12</h2>
+
+            <p>
+                Total Requests
+            </p>
+
+        </div>
 
 
+        <div class="stat-box">
+
+            <div class="stat-icon">
+                🚀
+            </div>
+
+            <h2>5</h2>
+
+            <p>
+                Accepted Tasks
+            </p>
+
+        </div>
 
 
-<!-- Statistics -->
+        <div class="stat-box">
 
-<section class="stats">
+            <div class="stat-icon">
+                ✅
+            </div>
 
+            <h2>8</h2>
 
-    <div class="stat-box">
+            <p>
+                Completed
+            </p>
 
-        <h2>
-            12
-        </h2>
-
-        <p>
-            Total Requests
-        </p>
-
-    </div>
+        </div>
 
 
+        <div class="stat-box">
 
-    <div class="stat-box">
+            <div class="stat-icon">
+                💰
+            </div>
 
-        <h2>
-            5
-        </h2>
+            <h2>₹450</h2>
 
-        <p>
-            Accepted Tasks
-        </p>
+            <p>
+                Total Rewards
+            </p>
 
-    </div>
-
-
-
-
-    <div class="stat-box">
-
-        <h2>
-            8
-        </h2>
-
-        <p>
-            Completed
-        </p>
-
-    </div>
-
-
-
-
-    <div class="stat-box">
-
-        <h2>
-            ₹450
-        </h2>
-
-        <p>
-            Total Rewards
-        </p>
-
-    </div>
-
-
-
-</section>
-
-
-
-
-
-<!-- Quick Actions -->
-
-
-<section>
-
-
-<h2>
-    Quick Actions
-</h2>
-
-
-
-<div class="dashboard-grid">
-
-
-
-    <div class="dashboard-card">
-
-        <h3>
-            📋 Browse Requests
-        </h3>
-
-        <p>
-            Find new hostel student requests
-            and accept deliveries.
-        </p>
-
-<a href="/request_list">
-
-    <button>
-        View Requests
-    </button>
-
-</a>
-
+        </div>
 
     </div>
 
 
+    <!-- QUICK ACTIONS -->
+
+    <h2 class="section-title">
+        ⚡ Quick Actions
+    </h2>
 
 
+    <div class="action-grid">
 
-    <div class="dashboard-card">
+        <!-- BROWSE REQUESTS -->
+
+        <div class="dashboard-card">
+
+            <div class="card-icon">
+                📋
+            </div>
+
+            <h3>
+                Browse Requests
+            </h3>
+
+            <p>
+                Find new hostel student requests
+                and accept deliveries.
+            </p>
+
+            <a
+                href="/request_list"
+                class="dashboard-btn"
+            >
+                View Requests →
+            </a>
+
+        </div>
 
 
-        <h3>
-            ✅ My Tasks
-        </h3>
+        <!-- MY TASKS -->
 
+        <div class="dashboard-card">
 
-        <p>
-            Track accepted and completed
-            delivery tasks.
-        </p>
+            <div class="card-icon">
+                ✅
+            </div>
 
-
-        <a href="/accepted_tasks">
-
-            <button class="btn-success">
+            <h3>
                 My Tasks
-            </button>
+            </h3>
 
-        </a>
+            <p>
+                Track accepted and completed
+                delivery tasks.
+            </p>
 
+            <a
+                href="/accepted_tasks"
+                class="dashboard-btn success-btn"
+            >
+                My Tasks →
+            </a>
 
-    </div>
-
-
-
-
-
-    <div class="dashboard-card">
-
-
-        <h3>
-            👤 Profile
-        </h3>
+        </div>
 
 
-        <p>
-            View your personal information
-            and account details.
-        </p>
+        <!-- PROFILE -->
 
+        <div class="dashboard-card">
 
-        <a href="/profile">
+            <div class="card-icon">
+                👤
+            </div>
 
-            <button>
+            <h3>
                 Profile
-            </button>
+            </h3>
 
-        </a>
+            <p>
+                View your personal information
+                and account details.
+            </p>
 
+            <a
+                href="/profile"
+                class="dashboard-btn"
+            >
+                Profile →
+            </a>
+
+        </div>
+
+
+        <!-- FEEDBACK -->
+
+        <div class="dashboard-card">
+
+            <div class="card-icon">
+                ⭐
+            </div>
+
+            <h3>
+                Feedback
+            </h3>
+
+            <p>
+                Check reviews and feedback
+                from students.
+            </p>
+
+            <a
+                href="/feedback"
+                class="dashboard-btn warning-btn"
+            >
+                Feedback →
+            </a>
+
+        </div>
 
     </div>
 
 
+    <!-- AVAILABLE REQUESTS -->
 
+    <div class="requests-section">
 
+        <h2>
+            🛒 Available Student Requests
+        </h2>
 
-
-    <div class="dashboard-card">
-
-
-        <h3>
-            ⭐ Feedback
-        </h3>
-
-
-        <p>
-            Check reviews and feedback
-            from students.
+        <p style="color:#777; font-size:14px;">
+            Browse current requests and accept a task
+            that you can complete.
         </p>
 
 
-        <a href="/feedback">
+        {% if requests %}
 
-            <button class="btn-warning">
-                Feedback
-            </button>
+        <div class="requests-grid">
 
-        </a>
+            {% for req in requests %}
 
+            <div class="request-card">
+
+                <h3>
+                    🛒 {{ req.item_name }}
+                </h3>
+
+
+                <p class="request-info">
+
+                    <strong>Category:</strong>
+                    {{ req.category }}
+
+                </p>
+
+
+                <p class="request-info">
+
+                    <strong>Location:</strong>
+                    📍 {{ req.location }}
+
+                </p>
+
+
+                <p class="request-info">
+
+                    <strong>Reward:</strong>
+
+                    <span class="reward">
+                        ₹{{ req.reward }}
+                    </span>
+
+                </p>
+
+
+                <span class="status">
+                    ● {{ req.status }}
+                </span>
+
+
+                <div class="request-action">
+
+                    <a
+                        href="/accept_request/{{ req.id }}"
+                        class="dashboard-btn success-btn"
+                    >
+                        ✓ Accept Request
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        {% else %}
+
+        <!-- EMPTY STATE -->
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                📭
+            </div>
+
+            <h3>
+                No Requests Available
+            </h3>
+
+            <p>
+                Currently there are no hostel student requests.
+                Please check again later.
+            </p>
+
+            <a
+                href="/request_list"
+                class="browse-btn"
+            >
+                🔄 Check Requests
+            </a>
+
+        </div>
+
+        {% endif %}
 
     </div>
 
-
-
-
 </div>
 
-
-</section>
-<!-- Available Requests Section -->
-
-<section class="card">
-
-<h2>
-    Available Requests 📦
-</h2>
-
-
-{% if requests %}
-
-{% for req in requests %}
-
-<div class="request-card">
-
-    <h3>
-        🛒 {{ req.item_name }}
-    </h3>
-
-
-    <p>
-        <strong>Category:</strong> {{ req.category }}
-    </p>
-
-
-    <p>
-        <strong>Location:</strong> {{ req.location }}
-    </p>
-
-
-    <p>
-        <strong>Reward:</strong> ₹{{ req.reward }}
-    </p>
-
-
-    <span class="badge pending">
-        {{ req.status }}
-    </span>
-
-
-    <br><br>
-
-
-    <a href="/accept_request/{{ req.id }}">
-        <button class="btn-success">
-            Accept Request
-        </button>
-    </a>
-
-
-</div>
-
-
-{% endfor %}
-
-
-
-{% else %}
-
-
-<div class="notification">
-
-    <h3>
-        📭 No Requests Available
-    </h3>
-
-    <p>
-        Currently there are no hostel student requests.
-        Please check again later.
-    </p>
-
-</div>
-
-{% endif %}
-
-
-
-</section>
 {% endblock %}

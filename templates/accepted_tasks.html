@@ -6,73 +6,418 @@ Accepted Tasks - HostelHelp
 
 {% block content %}
 
-<h2>My Accepted Tasks</h2>
+<style>
+    .tasks-page {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
 
-<p>Here are the requests you have accepted.</p>
+    .page-header {
+        background: linear-gradient(135deg, #5746e8, #7566ee);
+        color: white;
+        padding: 32px;
+        border-radius: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 25px rgba(87, 70, 232, 0.18);
+    }
 
-<hr>
+    .page-header h1 {
+        margin: 0;
+        font-size: 30px;
+    }
 
-<table border="1" cellpadding="10">
+    .page-header p {
+        margin: 8px 0 0;
+        opacity: 0.9;
+    }
 
-    <tr>
-        <th>Task ID</th>
-        <th>Student Name</th>
-        <th>Item</th>
-        <th>Delivery Location</th>
-        <th>Reward (₹)</th>
-        <th>Status</th>
-        <th>Action</th>
-    </tr>
+    .task-summary {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-bottom: 25px;
+    }
 
-    {% for task in tasks %}
+    .summary-card {
+        background: white;
+        padding: 22px;
+        border-radius: 15px;
+        box-shadow: 0 7px 20px rgba(0, 0, 0, 0.07);
+    }
 
-    <tr>
-        <td>{{ task.id }}</td>
-        <td>{{ task.student_name }}</td>
-        <td>{{ task.item_name }}</td>
-        <td>{{ task.delivery_location }}</td>
-        <td>{{ task.reward_amount }}</td>
-        <td>{{ task.status }}</td>
+    .summary-card .icon {
+        font-size: 25px;
+    }
 
-        <td>
+    .summary-card h3 {
+        margin: 8px 0 3px;
+        color: #29245c;
+        font-size: 25px;
+    }
 
-            <a href="/request_details/{{ task.request_id }}">
-                <button>View</button>
-            </a>
+    .summary-card p {
+        margin: 0;
+        color: #777;
+        font-size: 14px;
+    }
 
-            {% if task.status == "Accepted" %}
-            <form action="/complete_task/{{ task.id }}" method="POST" style="display:inline;">
-                <button type="submit">Mark as Completed</button>
-            </form>
-            {% endif %}
+    .tasks-card {
+        background: white;
+        border-radius: 18px;
+        padding: 25px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+        overflow-x: auto;
+    }
 
-        </td>
+    .tasks-card h2 {
+        margin-top: 0;
+        color: #29245c;
+    }
 
-    </tr>
+    .task-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 18px;
+        min-width: 850px;
+    }
 
-    {% endfor %}
+    .task-table th {
+        background: #f3f1ff;
+        color: #40377d;
+        padding: 15px 12px;
+        text-align: left;
+        font-size: 14px;
+    }
 
-</table>
+    .task-table td {
+        padding: 15px 12px;
+        border-bottom: 1px solid #eeeeee;
+        color: #555;
+        vertical-align: middle;
+    }
 
-<hr>
+    .task-table tr:hover {
+        background: #fafaff;
+    }
 
-<h3>Task Summary</h3>
+    .task-id {
+        font-weight: 700;
+        color: #5746e8;
+    }
 
-<ul>
-    <li>Total Accepted Tasks: {{ total_tasks }}</li>
-    <li>In Progress: {{ accepted_tasks }}</li>
-    <li>Completed Tasks: {{ completed_tasks }}</li>
-    <li>Total Rewards Earned: ₹{{ total_rewards }}</li>
-</ul>
+    .student-name {
+        font-weight: 600;
+        color: #29245c;
+    }
 
-<hr>
+    .reward {
+        font-weight: 700;
+        color: #18864b;
+    }
 
-<a href="/request_list">
-    <button>Browse More Requests</button>
-</a>
+    .status {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+    }
 
-<a href="/day_scholar_dashboard">
-    <button>Back to Dashboard</button>
-</a>
+    .status-accepted {
+        background: #e8f7ef;
+        color: #18864b;
+    }
+
+    .status-completed {
+        background: #e7f0ff;
+        color: #3565b8;
+    }
+
+    .status-pending {
+        background: #fff5df;
+        color: #a66a00;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .view-btn,
+    .complete-btn {
+        display: inline-block;
+        border: none;
+        text-decoration: none;
+        border-radius: 8px;
+        padding: 9px 13px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .view-btn {
+        background: #eeeaff;
+        color: #5746e8;
+    }
+
+    .view-btn:hover {
+        background: #ded9ff;
+    }
+
+    .complete-btn {
+        background: #5746e8;
+        color: white;
+    }
+
+    .complete-btn:hover {
+        background: #4635d0;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 55px 20px;
+        color: #777;
+    }
+
+    .empty-state .empty-icon {
+        font-size: 50px;
+        margin-bottom: 10px;
+    }
+
+    .empty-state h3 {
+        color: #29245c;
+        margin: 5px 0;
+    }
+
+    @media (max-width: 750px) {
+        .task-summary {
+            grid-template-columns: 1fr;
+        }
+
+        .page-header {
+            padding: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 25px;
+        }
+    }
+</style>
+
+
+<div class="tasks-page">
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+        <h1>✅ Accepted Tasks</h1>
+
+        <p>
+            Manage the requests you have accepted and complete them on time.
+        </p>
+
+    </div>
+
+
+    <!-- SUMMARY -->
+
+    <div class="task-summary">
+
+        <div class="summary-card">
+
+            <div class="icon">📋</div>
+
+            <h3>
+                {{ tasks|length }}
+            </h3>
+
+            <p>Accepted Tasks</p>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="icon">💰</div>
+
+            <h3>
+                ₹{{ tasks|sum(attribute='reward_amount') if tasks else 0 }}
+            </h3>
+
+            <p>Total Rewards</p>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="icon">🚀</div>
+
+            <h3>Active</h3>
+
+            <p>Tasks Ready to Complete</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- TASK TABLE -->
+
+    <div class="tasks-card">
+
+        <h2>📋 My Accepted Tasks</h2>
+
+        {% if tasks %}
+
+        <table class="task-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Task ID</th>
+                    <th>Student Name</th>
+                    <th>Item</th>
+                    <th>Delivery Location</th>
+                    <th>Reward</th>
+                    <th>Status</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for task in tasks %}
+
+                <tr>
+
+                    <td>
+                        <span class="task-id">
+                            #{{ task.id }}
+                        </span>
+                    </td>
+
+
+                    <td>
+                        <span class="student-name">
+                            {{ task.student_name }}
+                        </span>
+                    </td>
+
+
+                    <td>
+                        {{ task.item_name }}
+                    </td>
+
+
+                    <td>
+                        📍 {{ task.delivery_location }}
+                    </td>
+
+
+                    <td>
+                        <span class="reward">
+                            ₹{{ task.reward_amount }}
+                        </span>
+                    </td>
+
+
+                    <td>
+
+                        {% if task.status == "Accepted" %}
+
+                            <span class="status status-accepted">
+                                ✓ Accepted
+                            </span>
+
+                        {% elif task.status == "Completed" %}
+
+                            <span class="status status-completed">
+                                ✓ Completed
+                            </span>
+
+                        {% else %}
+
+                            <span class="status status-pending">
+                                {{ task.status }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        <div class="action-buttons">
+
+                            <a
+                                href="/request_details/{{ task.request_id }}"
+                                class="view-btn"
+                            >
+                                👁 View
+                            </a>
+
+
+                            {% if task.status == "Accepted" %}
+
+                            <form
+                                action="/complete_task/{{ task.id }}"
+                                method="POST"
+                                style="display:inline;"
+                            >
+
+                                <button
+                                    type="submit"
+                                    class="complete-btn"
+                                >
+                                    ✓ Complete
+                                </button>
+
+                            </form>
+
+                            {% endif %}
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                📋
+            </div>
+
+            <h3>No Accepted Tasks Yet</h3>
+
+            <p>
+                When you accept a request, it will appear here.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
 
 {% endblock %}

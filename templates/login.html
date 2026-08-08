@@ -4,83 +4,398 @@
 Login - HostelHelp
 {% endblock %}
 
-
 {% block content %}
 
-<div class="login-container">
+<style>
+    .login-page {
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 45px 20px;
+    }
 
-    <h2>Login</h2>
+    .login-wrapper {
+        width: 100%;
+        max-width: 950px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: #ffffff;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.10);
+    }
+
+    /* LEFT SIDE */
+
+    .login-intro {
+        background: linear-gradient(135deg, #5746e8, #7566ee);
+        color: white;
+        padding: 50px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .login-logo {
+        width: 65px;
+        height: 65px;
+        background: rgba(255, 255, 255, 0.18);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        margin-bottom: 22px;
+    }
+
+    .login-intro h1 {
+        font-size: 34px;
+        margin: 0 0 12px;
+    }
+
+    .login-intro p {
+        line-height: 1.7;
+        opacity: 0.92;
+        font-size: 15px;
+    }
+
+    .intro-points {
+        list-style: none;
+        padding: 0;
+        margin-top: 25px;
+    }
+
+    .intro-points li {
+        margin: 15px 0;
+        font-size: 14px;
+    }
+
+    /* RIGHT SIDE */
+
+    .login-form-area {
+        padding: 45px 40px;
+    }
+
+    .login-form-area h2 {
+        color: #29245c;
+        font-size: 28px;
+        margin: 0;
+    }
+
+    .login-subtitle {
+        color: #777;
+        margin: 8px 0 28px;
+        font-size: 14px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        color: #29245c;
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+
+    .input-wrapper {
+        position: relative;
+    }
+
+    .input-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 17px;
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px 15px 13px 43px;
+        border: 1px solid #dcdbea;
+        border-radius: 10px;
+        background: #fafaff;
+        font-size: 14px;
+        outline: none;
+        transition: 0.2s;
+    }
+
+    .form-group select {
+        padding-left: 15px;
+        cursor: pointer;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+        border-color: #5746e8;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(87, 70, 232, 0.10);
+    }
+
+    .login-btn {
+        width: 100%;
+        border: none;
+        padding: 14px;
+        border-radius: 10px;
+        background: #5746e8;
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 5px;
+        transition: 0.2s;
+    }
+
+    .login-btn:hover {
+        background: #4635d0;
+    }
+
+    .register-text {
+        text-align: center;
+        margin-top: 22px;
+        color: #777;
+        font-size: 14px;
+    }
+
+    .register-text a {
+        color: #5746e8;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .back-home {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        color: #777;
+        font-size: 13px;
+        text-decoration: none;
+    }
+
+    .back-home:hover {
+        color: #5746e8;
+    }
+
+    .security-note {
+        margin-top: 22px;
+        padding: 12px;
+        background: #f5f4ff;
+        border-radius: 9px;
+        color: #514a8c;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    @media (max-width: 750px) {
+
+        .login-wrapper {
+            grid-template-columns: 1fr;
+        }
+
+        .login-intro {
+            padding: 35px 30px;
+        }
+
+        .login-form-area {
+            padding: 35px 25px;
+        }
+    }
+</style>
 
 
-    <form action="/login" method="POST">
+<div class="login-page">
+
+    <div class="login-wrapper">
+
+        <!-- LEFT INTRO -->
+
+        <div class="login-intro">
+
+            <div class="login-logo">
+                🏠
+            </div>
+
+            <h1>Welcome Back!</h1>
+
+            <p>
+                Login to HostelHelp and make your campus errands
+                simple, convenient, and hassle-free.
+            </p>
+
+            <ul class="intro-points">
+
+                <li>
+                    ✓ Create and manage requests
+                </li>
+
+                <li>
+                    ✓ Connect with day scholars
+                </li>
+
+                <li>
+                    ✓ Track your request status
+                </li>
+
+                <li>
+                    ✓ Easy and student-friendly
+                </li>
+
+            </ul>
+
+        </div>
 
 
-        <label>Email</label>
+        <!-- LOGIN FORM -->
 
-        <input 
-            type="email"
-            name="email"
-            placeholder="Enter your email"
-            required>
+        <div class="login-form-area">
 
+            <h2>Login</h2>
 
-        <label>Password</label>
-
-        <input 
-            type="password"
-            name="password"
-            placeholder="Enter your password"
-            required>
+            <p class="login-subtitle">
+                Enter your details to access your account.
+            </p>
 
 
-
-        <label>Login As</label>
-
-        <select name="role" required>
-
-            <option value="">
-                -- Select Role --
-            </option>
-
-            <option value="hosteller">
-                Hostel Student
-            </option>
-
-            <option value="day_scholar">
-                Day Scholar
-            </option>
-
-        </select>
+            <form action="/login" method="POST">
 
 
+                <!-- EMAIL -->
 
-        <button type="submit">
-            Login
-        </button>
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            ✉️
+                        </span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
 
 
-    </form>
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            🔒
+                        </span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                    </div>
+
+                </div>
 
 
-    <br>
+                <!-- ROLE -->
+
+                <div class="form-group">
+
+                    <label for="role">
+                        Login As
+                    </label>
+
+                    <select
+                        id="role"
+                        name="role"
+                        required
+                    >
+
+                        <option value="">
+                            -- Select Role --
+                        </option>
+
+                        <option value="hosteller">
+                            🏠 Hostel Student
+                        </option>
+
+                        <option value="day_scholar">
+                            🎓 Day Scholar
+                        </option>
+
+                    </select>
+
+                </div>
 
 
-    <p>
-        Don't have an account?
-        <a href="/register">
-            Register Here
-        </a>
-    </p>
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-btn"
+                >
+                    Login →
+                </button>
+
+            </form>
 
 
-    <p>
-        <a href="/">
-            Back to Home
-        </a>
-    </p>
+            <!-- REGISTER -->
 
+            <p class="register-text">
+
+                Don't have an account?
+
+                <a href="/register">
+                    Register Here
+                </a>
+
+            </p>
+
+
+            <!-- BACK -->
+
+            <a
+                href="/"
+                class="back-home"
+            >
+                ← Back to Home
+            </a>
+
+
+            <div class="security-note">
+
+                🔐 Your account information is kept secure
+                within the HostelHelp platform.
+
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
-
 
 {% endblock %}

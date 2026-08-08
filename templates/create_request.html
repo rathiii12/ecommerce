@@ -6,79 +6,534 @@ Create Request - HostelHelp
 
 {% block content %}
 
-<h2>Create a New Request</h2>
+<style>
+    .create-page {
+        max-width: 1050px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
 
-<p>Fill in the details below to post your errand request.</p>
+    .create-header {
+        background: linear-gradient(135deg, #5746e8, #7566ee);
+        color: white;
+        padding: 35px;
+        border-radius: 22px;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 28px rgba(87, 70, 232, 0.18);
+    }
 
-<hr>
+    .create-header h1 {
+        margin: 0;
+        font-size: 30px;
+    }
 
-<form action="/create_request" method="POST">
+    .create-header p {
+        margin: 8px 0 0;
+        opacity: 0.9;
+        line-height: 1.6;
+    }
 
-    <label for="title">Request Title</label><br>
-    <input type="text"
-           id="title"
-           name="title"
-           placeholder="Example: Need Groceries"
-           required>
-    <br><br>
+    .form-card {
+        background: white;
+        border-radius: 18px;
+        padding: 32px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+    }
 
-    <label for="item_name">Item Name</label><br>
-    <input type="text"
-           id="item_name"
-           name="item_name"
-           placeholder="Example: Milk, Bread, Notebook"
-           required>
-    <br><br>
+    .form-card h2 {
+        margin-top: 0;
+        color: #29245c;
+        font-size: 22px;
+    }
 
-    <label for="shop_name">Preferred Shop</label><br>
-    <input type="text"
-           id="shop_name"
-           name="shop_name"
-           placeholder="Example: Reliance Smart"
-           required>
-    <br><br>
+    .form-intro {
+        color: #777;
+        font-size: 14px;
+        margin-bottom: 25px;
+        line-height: 1.6;
+    }
 
-    <label for="description">Description</label><br>
-    <textarea id="description"
-              name="description"
-              rows="5"
-              cols="50"
-              placeholder="Enter complete details about your request..."
-              required></textarea>
-    <br><br>
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
 
-    <label for="delivery_location">Delivery Location</label><br>
-    <input type="text"
-           id="delivery_location"
-           name="delivery_location"
-           placeholder="Example: Hostel Block A, Room 205"
-           required>
-    <br><br>
+    .form-group {
+        margin-bottom: 20px;
+    }
 
-    <label for="reward_amount">Reward Amount (₹)</label><br>
-    <input type="number"
-           id="reward_amount"
-           name="reward_amount"
-           placeholder="Enter reward amount"
-           required>
-    <br><br>
+    .form-group.full {
+        grid-column: 1 / -1;
+    }
 
-    <label for="required_time">Required Before</label><br>
-    <input type="datetime-local"
-           id="required_time"
-           name="required_time"
-           required>
-    <br><br>
+    .form-group label {
+        display: block;
+        color: #29245c;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
 
-    <button type="submit">Post Request</button>
-    <button type="reset">Clear</button>
+    .required {
+        color: #e53935;
+    }
 
-</form>
+    .input-wrap {
+        position: relative;
+    }
 
-<hr>
+    .input-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 16px;
+    }
 
-<p>
-    <a href="/student_dashboard">⬅ Back to Dashboard</a>
-</p>
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px 15px;
+        border: 1px solid #dcdbea;
+        border-radius: 10px;
+        background: #fafaff;
+        color: #333;
+        font-size: 14px;
+        outline: none;
+        transition: 0.2s;
+    }
+
+    .input-wrap input {
+        padding-left: 42px;
+    }
+
+    .form-group textarea {
+        min-height: 130px;
+        resize: vertical;
+        line-height: 1.6;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+        border-color: #5746e8;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(87, 70, 232, 0.10);
+    }
+
+    .field-help {
+        color: #888;
+        font-size: 12px;
+        margin-top: 6px;
+    }
+
+    .reward-input {
+        position: relative;
+    }
+
+    .rupee-symbol {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #18864b;
+        font-weight: 700;
+    }
+
+    .reward-input input {
+        padding-left: 35px;
+    }
+
+    .button-row {
+        display: flex;
+        gap: 12px;
+        margin-top: 5px;
+        padding-top: 20px;
+        border-top: 1px solid #eeeeee;
+    }
+
+    .post-btn,
+    .clear-btn {
+        padding: 13px 22px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .post-btn {
+        flex: 1;
+        border: none;
+        background: #5746e8;
+        color: white;
+    }
+
+    .post-btn:hover {
+        background: #4635d0;
+    }
+
+    .clear-btn {
+        background: white;
+        color: #555;
+        border: 1px solid #d8d8e5;
+    }
+
+    .clear-btn:hover {
+        background: #f5f5f8;
+    }
+
+    .tips-box {
+        margin-top: 22px;
+        background: #f5f3ff;
+        border: 1px solid #e1ddff;
+        border-radius: 12px;
+        padding: 18px;
+    }
+
+    .tips-box h3 {
+        color: #40377d;
+        margin: 0 0 10px;
+        font-size: 15px;
+    }
+
+    .tips-box ul {
+        margin: 0;
+        padding-left: 20px;
+        color: #666;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 11px 18px;
+        border-radius: 9px;
+        background: #f0eeff;
+        color: #5746e8;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 750px) {
+        .form-row {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .form-group.full {
+            grid-column: auto;
+        }
+
+        .create-header {
+            padding: 28px 22px;
+        }
+
+        .create-header h1 {
+            font-size: 26px;
+        }
+
+        .form-card {
+            padding: 25px 20px;
+        }
+    }
+
+    @media (max-width: 500px) {
+        .button-row {
+            flex-direction: column;
+        }
+
+        .post-btn,
+        .clear-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+
+<div class="create-page">
+
+    <!-- HEADER -->
+
+    <div class="create-header">
+
+        <h1>📝 Create a Request</h1>
+
+        <p>
+            Tell us what you need and let a trusted day scholar
+            help you get it on campus.
+        </p>
+
+    </div>
+
+
+    <!-- FORM CARD -->
+
+    <div class="form-card">
+
+        <h2>📋 Request Information</h2>
+
+        <p class="form-intro">
+            Please provide accurate details so your request can
+            be completed quickly and easily.
+        </p>
+
+
+        <form action="/create_request" method="POST">
+
+
+            <!-- TITLE + ITEM -->
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="title">
+                        Request Title
+                        <span class="required">*</span>
+                    </label>
+
+                    <div class="input-wrap">
+
+                        <span class="input-icon">
+                            📝
+                        </span>
+
+                        <input
+                            type="text"
+                            id="title"
+                            name="title"
+                            placeholder="Example: Need Groceries"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="item_name">
+                        Item Name
+                        <span class="required">*</span>
+                    </label>
+
+                    <div class="input-wrap">
+
+                        <span class="input-icon">
+                            📦
+                        </span>
+
+                        <input
+                            type="text"
+                            id="item_name"
+                            name="item_name"
+                            placeholder="Example: Milk, Bread, Notebook"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SHOP + DELIVERY -->
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="shop_name">
+                        Preferred Shop
+                        <span class="required">*</span>
+                    </label>
+
+                    <div class="input-wrap">
+
+                        <span class="input-icon">
+                            🏪
+                        </span>
+
+                        <input
+                            type="text"
+                            id="shop_name"
+                            name="shop_name"
+                            placeholder="Example: Reliance Smart"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="delivery_location">
+                        Delivery Location
+                        <span class="required">*</span>
+                    </label>
+
+                    <div class="input-wrap">
+
+                        <span class="input-icon">
+                            📍
+                        </span>
+
+                        <input
+                            type="text"
+                            id="delivery_location"
+                            name="delivery_location"
+                            placeholder="Example: Hostel Block A, Room 205"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group">
+
+                <label for="description">
+                    Description
+                    <span class="required">*</span>
+                </label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Enter complete details about your request..."
+                    required
+                ></textarea>
+
+                <div class="field-help">
+                    Include quantity, size, brand, or any other useful details.
+                </div>
+
+            </div>
+
+
+            <!-- REWARD + TIME -->
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="reward_amount">
+                        Reward Amount
+                        <span class="required">*</span>
+                    </label>
+
+                    <div class="reward-input">
+
+                        <span class="rupee-symbol">
+                            ₹
+                        </span>
+
+                        <input
+                            type="number"
+                            id="reward_amount"
+                            name="reward_amount"
+                            placeholder="Enter reward amount"
+                            min="0"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="field-help">
+                        Enter the amount offered for completing this request.
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="required_time">
+                        Required Before
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="datetime-local"
+                        id="required_time"
+                        name="required_time"
+                        required
+                    >
+
+                    <div class="field-help">
+                        Select the date and time by which you need the item.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="button-row">
+
+                <button
+                    type="reset"
+                    class="clear-btn"
+                >
+                    ✕ Clear
+                </button>
+
+                <button
+                    type="submit"
+                    class="post-btn"
+                >
+                    🚀 Post Request
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- TIPS -->
+
+        <div class="tips-box">
+
+            <h3>💡 Tips for a better request</h3>
+
+            <ul>
+                <li>Give a clear and specific request title.</li>
+                <li>Mention the exact item and quantity needed.</li>
+                <li>Choose a convenient delivery location.</li>
+                <li>Set a realistic required time.</li>
+                <li>Add useful details in the description.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- BACK -->
+
+    <a
+        href="/student_dashboard"
+        class="back-link"
+    >
+        ← Back to Dashboard
+    </a>
+
+</div>
 
 {% endblock %}

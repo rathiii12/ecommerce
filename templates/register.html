@@ -6,89 +6,550 @@ Register - HostelHelp
 
 {% block content %}
 
-<h2>Create Your Account</h2>
+<style>
+    .register-page {
+        min-height: 75vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+    }
 
-<form action="/register" method="POST">
+    .register-wrapper {
+        width: 100%;
+        max-width: 1050px;
+        display: grid;
+        grid-template-columns: 0.9fr 1.5fr;
+        background: #ffffff;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.10);
+    }
 
-    <label for="name">Full Name</label><br>
-    <input type="text"
-           id="name"
-           name="name"
-           placeholder="Enter your full name"
-           required>
-    <br><br>
+    /* LEFT PANEL */
 
-    <label for="email">Email</label><br>
-    <input type="email"
-           id="email"
-           name="email"
-           placeholder="Enter your email"
-           required>
-    <br><br>
+    .register-intro {
+        background: linear-gradient(135deg, #5746e8, #7566ee);
+        color: white;
+        padding: 45px 38px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
 
-    <label for="phone">Phone Number</label><br>
-    <input type="tel"
-           id="phone"
-           name="phone"
-           placeholder="Enter your phone number"
-           required>
-    <br><br>
+    .register-logo {
+        width: 65px;
+        height: 65px;
+        border-radius: 16px;
+        background: rgba(255,255,255,0.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        margin-bottom: 22px;
+    }
 
-    <label for="department">Department</label><br>
-    <input type="text"
-           id="department"
-           name="department"
-           placeholder="Example: CSE"
-           required>
-    <br><br>
+    .register-intro h1 {
+        margin: 0 0 12px;
+        font-size: 32px;
+    }
 
-    <label for="year">Year</label><br>
-    <select id="year" name="year" required>
-        <option value="">-- Select Year --</option>
-        <option value="1">First Year</option>
-        <option value="2">Second Year</option>
-        <option value="3">Third Year</option>
-        <option value="4">Final Year</option>
-    </select>
-    <br><br>
+    .register-intro p {
+        line-height: 1.7;
+        opacity: 0.92;
+        font-size: 14px;
+    }
 
-    <label for="role">Register As</label><br>
-    <select id="role" name="role" required>
-        <option value="">-- Select Role --</option>
-        <option value="student">Hostel Student</option>
-        <option value="day_scholar">Day Scholar</option>
-    </select>
-    <br><br>
+    .benefits {
+        list-style: none;
+        padding: 0;
+        margin-top: 22px;
+    }
 
-    <label for="password">Password</label><br>
-    <input type="password"
-           id="password"
-           name="password"
-           placeholder="Create a password"
-           required>
-    <br><br>
+    .benefits li {
+        margin: 15px 0;
+        font-size: 14px;
+    }
 
-    <label for="confirm_password">Confirm Password</label><br>
-    <input type="password"
-           id="confirm_password"
-           name="confirm_password"
-           placeholder="Confirm your password"
-           required>
-    <br><br>
+    /* RIGHT FORM */
 
-    <button type="submit">Register</button>
+    .register-form-area {
+        padding: 38px 42px;
+    }
 
-</form>
+    .register-form-area h2 {
+        color: #29245c;
+        margin: 0;
+        font-size: 28px;
+    }
 
-<br>
+    .subtitle {
+        color: #777;
+        margin: 7px 0 25px;
+        font-size: 14px;
+    }
 
-<p>
-    Already have an account?
-    <a href="/login">Login Here</a>
-</p>
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
 
-<p>
-    <a href="/">Back to Home</a>
-</p>
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .form-group label {
+        display: block;
+        color: #29245c;
+        font-weight: 600;
+        font-size: 13px;
+        margin-bottom: 7px;
+    }
+
+    .required {
+        color: #e53935;
+    }
+
+    .input-wrap {
+        position: relative;
+    }
+
+    .input-icon {
+        position: absolute;
+        left: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 16px;
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 14px 12px 40px;
+        border: 1px solid #dcdbea;
+        border-radius: 9px;
+        background: #fafaff;
+        font-size: 14px;
+        outline: none;
+        transition: 0.2s;
+    }
+
+    .form-group select {
+        padding-left: 14px;
+        cursor: pointer;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+        border-color: #5746e8;
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(87, 70, 232, 0.10);
+    }
+
+    .register-btn {
+        width: 100%;
+        border: none;
+        background: #5746e8;
+        color: white;
+        padding: 14px;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 5px;
+    }
+
+    .register-btn:hover {
+        background: #4635d0;
+    }
+
+    .login-link {
+        text-align: center;
+        color: #777;
+        font-size: 14px;
+        margin-top: 20px;
+    }
+
+    .login-link a {
+        color: #5746e8;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .back-home {
+        display: block;
+        text-align: center;
+        margin-top: 12px;
+        color: #777;
+        font-size: 13px;
+        text-decoration: none;
+    }
+
+    .security-note {
+        margin-top: 18px;
+        padding: 11px;
+        background: #f5f4ff;
+        border-radius: 8px;
+        color: #514a8c;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    @media (max-width: 800px) {
+
+        .register-wrapper {
+            grid-template-columns: 1fr;
+        }
+
+        .register-intro {
+            padding: 32px 28px;
+        }
+
+        .register-form-area {
+            padding: 30px 25px;
+        }
+    }
+
+    @media (max-width: 550px) {
+
+        .form-row {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+    }
+</style>
+
+
+<div class="register-page">
+
+    <div class="register-wrapper">
+
+        <!-- LEFT SIDE -->
+
+        <div class="register-intro">
+
+            <div class="register-logo">
+                🏠
+            </div>
+
+            <h1>Join HostelHelp</h1>
+
+            <p>
+                Create your account and make campus errands
+                easier, faster, and more convenient.
+            </p>
+
+            <ul class="benefits">
+
+                <li>
+                    ✓ Create and manage requests
+                </li>
+
+                <li>
+                    ✓ Connect with day scholars
+                </li>
+
+                <li>
+                    ✓ Get essential items easily
+                </li>
+
+                <li>
+                    ✓ Simple and student-friendly
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="register-form-area">
+
+            <h2>Create Account</h2>
+
+            <p class="subtitle">
+                Enter your details to get started with HostelHelp.
+            </p>
+
+
+            <form action="/register" method="POST">
+
+
+                <!-- NAME + EMAIL -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="name">
+                            Full Name <span class="required">*</span>
+                        </label>
+
+                        <div class="input-wrap">
+
+                            <span class="input-icon">👤</span>
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Enter your full name"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email <span class="required">*</span>
+                        </label>
+
+                        <div class="input-wrap">
+
+                            <span class="input-icon">✉️</span>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PHONE + DEPARTMENT -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="phone">
+                            Phone Number <span class="required">*</span>
+                        </label>
+
+                        <div class="input-wrap">
+
+                            <span class="input-icon">📱</span>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="Enter your phone number"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="department">
+                            Department <span class="required">*</span>
+                        </label>
+
+                        <div class="input-wrap">
+
+                            <span class="input-icon">🎓</span>
+
+                            <input
+                                type="text"
+                                id="department"
+                                name="department"
+                                placeholder="Example: CSE"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- YEAR + ROLE -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="year">
+                            Year <span class="required">*</span>
+                        </label>
+
+                        <select
+                            id="year"
+                            name="year"
+                            required
+                        >
+
+                            <option value="">
+                                -- Select Year --
+                            </option>
+
+                            <option value="1">
+                                First Year
+                            </option>
+
+                            <option value="2">
+                                Second Year
+                            </option>
+
+                            <option value="3">
+                                Third Year
+                            </option>
+
+                            <option value="4">
+                                Final Year
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="role">
+                            Register As <span class="required">*</span>
+                        </label>
+
+                        <select
+                            id="role"
+                            name="role"
+                            required
+                        >
+
+                            <option value="">
+                                -- Select Role --
+                            </option>
+
+                            <option value="hosteller">
+                                🏠 Hostel Student
+                            </option>
+
+                            <option value="day_scholar">
+                                🎓 Day Scholar
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD + CONFIRM -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password <span class="required">*</span>
+                        </label>
+
+                        <div class="input-wrap">
+
+                            <span class="input-icon">🔒</span>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create a password"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="confirm_password">
+                            Confirm Password <span class="required">*</span>
+                        </label>
+
+                        <div class="input-wrap">
+
+                            <span class="input-icon">🔐</span>
+
+                            <input
+                                type="password"
+                                id="confirm_password"
+                                name="confirm_password"
+                                placeholder="Confirm your password"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUTTON -->
+
+                <button
+                    type="submit"
+                    class="register-btn"
+                >
+                    Create Account →
+                </button>
+
+            </form>
+
+
+            <!-- LOGIN LINK -->
+
+            <p class="login-link">
+
+                Already have an account?
+
+                <a href="/login">
+                    Login Here
+                </a>
+
+            </p>
+
+
+            <a
+                href="/"
+                class="back-home"
+            >
+                ← Back to Home
+            </a>
+
+
+            <div class="security-note">
+
+                🔐 Your information is used only to create
+                and manage your HostelHelp account.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock %}

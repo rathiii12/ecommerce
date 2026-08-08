@@ -6,73 +6,434 @@ Contact - HostelHelp
 
 {% block content %}
 
-<h2>Contact Us</h2>
+<style>
+    .contact-page {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
 
-<p>If you have any questions, suggestions, or issues, feel free to contact us.</p>
+    .contact-hero {
+        background: linear-gradient(135deg, #5746e8, #7566ee);
+        color: white;
+        border-radius: 22px;
+        padding: 35px;
+        text-align: center;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 28px rgba(87, 70, 232, 0.18);
+    }
 
-<hr>
+    .contact-hero h1 {
+        margin: 0;
+        font-size: 32px;
+    }
 
-<form action="/contact" method="POST">
+    .contact-hero p {
+        margin: 10px auto 0;
+        max-width: 650px;
+        line-height: 1.6;
+        opacity: 0.92;
+    }
 
-    <label for="name">Full Name</label><br>
-    <input type="text"
-           id="name"
-           name="name"
-           placeholder="Enter your full name"
-           required>
-    <br><br>
+    .contact-layout {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 25px;
+    }
 
-    <label for="email">Email Address</label><br>
-    <input type="email"
-           id="email"
-           name="email"
-           placeholder="Enter your email"
-           required>
-    <br><br>
+    .contact-card,
+    .info-card {
+        background: white;
+        border-radius: 18px;
+        padding: 30px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+    }
 
-    <label for="subject">Subject</label><br>
-    <input type="text"
-           id="subject"
-           name="subject"
-           placeholder="Enter subject"
-           required>
-    <br><br>
+    .contact-card h2,
+    .info-card h2 {
+        margin-top: 0;
+        color: #29245c;
+    }
 
-    <label for="message">Message</label><br>
-    <textarea id="message"
-              name="message"
-              rows="6"
-              cols="50"
-              placeholder="Type your message here..."
-              required></textarea>
+    .subtitle {
+        color: #777;
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
 
-    <br><br>
+    .form-group {
+        margin-bottom: 19px;
+    }
 
-    <button type="submit">Send Message</button>
-    <button type="reset">Clear</button>
+    .form-group label {
+        display: block;
+        color: #29245c;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
 
-</form>
+    .required {
+        color: #e53935;
+    }
 
-<hr>
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px 15px;
+        border: 1px solid #dcdbea;
+        border-radius: 10px;
+        background: #fafaff;
+        font-size: 14px;
+        outline: none;
+        transition: 0.2s;
+    }
 
-<h3>Contact Information</h3>
+    .form-group textarea {
+        min-height: 145px;
+        resize: vertical;
+    }
 
-<p><strong>Project:</strong> HostelHelp</p>
+    .form-group input:focus,
+    .form-group textarea:focus {
+        border-color: #5746e8;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(87, 70, 232, 0.10);
+    }
 
-<p><strong>Developed By:</strong> Suvetha & Rathi Meena</p>
+    .button-row {
+        display: flex;
+        gap: 12px;
+        margin-top: 5px;
+    }
 
-<p><strong>Department:</strong> Computer Science and Engineering</p>
+    .send-btn,
+    .clear-btn {
+        flex: 1;
+        padding: 13px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+    }
 
-<p><strong>College:</strong> Kings College of Engineering</p>
+    .send-btn {
+        border: none;
+        background: #5746e8;
+        color: white;
+    }
 
-<p><strong>Email:</strong> hostelhelp@gmail.com</p>
+    .send-btn:hover {
+        background: #4635d0;
+    }
 
-<p><strong>Phone:</strong> +91 9876543210</p>
+    .clear-btn {
+        border: 1px solid #d8d8e5;
+        background: white;
+        color: #555;
+    }
 
-<hr>
+    .clear-btn:hover {
+        background: #f5f5f8;
+    }
 
-<a href="/">
-    <button>Back to Home</button>
-</a>
+    .info-card {
+        margin-bottom: 20px;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        padding: 16px 0;
+        border-bottom: 1px solid #eeeeee;
+    }
+
+    .info-item:last-child {
+        border-bottom: none;
+    }
+
+    .info-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: #f0eeff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+        flex-shrink: 0;
+    }
+
+    .info-item strong {
+        display: block;
+        color: #29245c;
+        margin-bottom: 4px;
+    }
+
+    .info-item span {
+        color: #777;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .help-box {
+        background: #f5f3ff;
+        border: 1px solid #e1ddff;
+        border-radius: 12px;
+        padding: 18px;
+        color: #4b438d;
+        line-height: 1.6;
+        font-size: 13px;
+    }
+
+    @media (max-width: 800px) {
+        .contact-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .contact-hero {
+            padding: 30px 20px;
+        }
+
+        .contact-hero h1 {
+            font-size: 27px;
+        }
+    }
+
+    @media (max-width: 500px) {
+        .button-row {
+            flex-direction: column;
+        }
+    }
+</style>
+
+
+<div class="contact-page">
+
+    <!-- HEADER -->
+
+    <div class="contact-hero">
+
+        <h1>📩 Contact HostelHelp</h1>
+
+        <p>
+            Have a question, suggestion, or issue?
+            Send us a message and our team will get back to you.
+        </p>
+
+    </div>
+
+
+    <div class="contact-layout">
+
+        <!-- CONTACT FORM -->
+
+        <div class="contact-card">
+
+            <h2>✉️ Send Us a Message</h2>
+
+            <p class="subtitle">
+                Fill in the details below and submit your message.
+            </p>
+
+
+            <form action="/contact" method="POST">
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Full Name <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- SUBJECT -->
+
+                <div class="form-group">
+
+                    <label for="subject">
+                        Subject <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="subject"
+                        name="subject"
+                        placeholder="Enter subject"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- MESSAGE -->
+
+                <div class="form-group">
+
+                    <label for="message">
+                        Message <span class="required">*</span>
+                    </label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        placeholder="Type your message here..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="button-row">
+
+                    <button
+                        type="reset"
+                        class="clear-btn"
+                    >
+                        ✕ Clear
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="send-btn"
+                    >
+                        ✉ Send Message
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div>
+
+            <div class="info-card">
+
+                <h2>📞 Get in Touch</h2>
+
+                <div class="info-item">
+
+                    <div class="info-icon">
+                        📧
+                    </div>
+
+                    <div>
+                        <strong>Email</strong>
+                        <span>
+                            hostelhelp@example.com
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-icon">
+                        📱
+                    </div>
+
+                    <div>
+                        <strong>Support</strong>
+                        <span>
+                            Available for HostelHelp users
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-icon">
+                        🏫
+                    </div>
+
+                    <div>
+                        <strong>College</strong>
+                        <span>
+                            Kings College of Engineering
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-icon">
+                        📍
+                    </div>
+
+                    <div>
+                        <strong>Location</strong>
+                        <span>
+                            Thanjavur, Tamil Nadu
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <h2>🆘 Need Help?</h2>
+
+                <div class="help-box">
+
+                    If you are facing any problem with
+                    registration, login, creating a request,
+                    accepting a task, or tracking your request,
+                    send us a message using the form.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock %}

@@ -6,77 +6,377 @@ Student Dashboard - HostelHelp
 
 {% block content %}
 
-<h2>Student Dashboard</h2>
+<style>
+    .dashboard-page {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
 
-<p>Welcome, {{ username }}!</p>
+    .welcome-card {
+        background: linear-gradient(135deg, #5746e8, #7566ee);
+        color: white;
+        padding: 35px;
+        border-radius: 22px;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 28px rgba(87, 70, 232, 0.2);
+    }
 
-<hr>
+    .welcome-card h1 {
+        margin: 0;
+        font-size: 30px;
+    }
 
-<h3>Quick Actions</h3>
+    .welcome-card p {
+        margin: 8px 0 0;
+        opacity: 0.9;
+    }
 
-<ul>
-    <li><a href="/create_request">➕ Create New Request</a></li>
-    <li><a href="/my_requests">📋 My Requests</a></li>
-    <li><a href="/profile">👤 My Profile</a></li>
-    <li><a href="/feedback">⭐ Give Feedback</a></li>
-</ul>
+    .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-bottom: 25px;
+    }
 
-<hr>
+    .action-card {
+        background: white;
+        padding: 22px;
+        border-radius: 16px;
+        box-shadow: 0 7px 22px rgba(0,0,0,0.07);
+        text-decoration: none;
+        transition: 0.2s;
+    }
 
-<h3>My Request Summary</h3>
+    .action-card:hover {
+        transform: translateY(-3px);
+    }
 
-<table border="1" cellpadding="10">
+    .action-icon {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
 
-    <tr>
-        <th>Request ID</th>
-        <th>Item</th>
-        <th>Reward (₹)</th>
-        <th>Status</th>
-    </tr>
+    .action-card h3 {
+        margin: 0 0 6px;
+        color: #29245c;
+    }
 
-    <tr>
-        <td>101</td>
-        <td>Groceries</td>
-        <td>80</td>
-        <td>Pending</td>
-    </tr>
+    .action-card p {
+        margin: 0;
+        color: #777;
+        font-size: 13px;
+    }
 
-    <tr>
-        <td>102</td>
-        <td>Birthday Cake</td>
-        <td>150</td>
-        <td>Accepted</td>
-    </tr>
+    .section-card {
+        background: white;
+        border-radius: 18px;
+        padding: 25px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+        overflow-x: auto;
+    }
 
-    <tr>
-        <td>103</td>
-        <td>Stationery</td>
-        <td>50</td>
-        <td>Completed</td>
-    </tr>
+    .section-card h2 {
+        margin-top: 0;
+        color: #29245c;
+    }
 
-</table>
+    .request-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 650px;
+    }
 
-<hr>
+    .request-table th {
+        background: #f3f1ff;
+        color: #40377d;
+        padding: 15px;
+        text-align: left;
+        font-size: 14px;
+    }
 
-<h3>Recent Notifications</h3>
+    .request-table td {
+        padding: 15px;
+        border-bottom: 1px solid #eeeeee;
+        color: #555;
+    }
 
-<ul>
-    <li>Your grocery request is waiting for acceptance.</li>
-    <li>Your cake delivery has been accepted.</li>
-    <li>Your stationery request was completed successfully.</li>
-</ul>
+    .request-table tr:hover {
+        background: #fafaff;
+    }
 
-<hr>
+    .request-id {
+        color: #5746e8;
+        font-weight: 700;
+    }
 
-<h3>Account</h3>
+    .reward {
+        color: #18864b;
+        font-weight: 700;
+    }
 
-<a href="/profile">
-    <button>View Profile</button>
-</a>
+    .status {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
 
-<a href="/logout">
-    <button>Logout</button>
-</a>
+    .pending {
+        background: #fff5df;
+        color: #a66a00;
+    }
+
+    .accepted {
+        background: #e8f7ef;
+        color: #18864b;
+    }
+
+    .completed {
+        background: #e7f0ff;
+        color: #3565b8;
+    }
+
+    .bottom-links {
+        display: flex;
+        gap: 12px;
+        margin-top: 25px;
+        flex-wrap: wrap;
+    }
+
+    .dashboard-btn {
+        display: inline-block;
+        padding: 11px 18px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .primary-btn {
+        background: #5746e8;
+        color: white;
+    }
+
+    .secondary-btn {
+        background: #f0eeff;
+        color: #5746e8;
+    }
+
+    @media (max-width: 800px) {
+        .quick-actions {
+            grid-template-columns: 1fr;
+        }
+
+        .welcome-card {
+            padding: 28px 22px;
+        }
+    }
+</style>
+
+
+<div class="dashboard-page">
+
+    <!-- WELCOME -->
+
+    <div class="welcome-card">
+
+        <h1>
+            👋 Welcome back{% if username %}, {{ username }}{% endif %}!
+        </h1>
+
+        <p>
+            Manage your hostel errands and track your requests easily.
+        </p>
+
+    </div>
+
+
+    <!-- QUICK ACTIONS -->
+
+    <div class="quick-actions">
+
+        <a
+            href="/create_request"
+            class="action-card"
+        >
+
+            <div class="action-icon">📝</div>
+
+            <h3>Create Request</h3>
+
+            <p>
+                Need something from outside?
+                Create a new request.
+            </p>
+
+        </a>
+
+
+        <a
+            href="/my_requests"
+            class="action-card"
+        >
+
+            <div class="action-icon">📋</div>
+
+            <h3>My Requests</h3>
+
+            <p>
+                View and track all your requests.
+            </p>
+
+        </a>
+
+
+        <a
+            href="/profile"
+            class="action-card"
+        >
+
+            <div class="action-icon">👤</div>
+
+            <h3>My Profile</h3>
+
+            <p>
+                View and manage your account.
+            </p>
+
+        </a>
+
+    </div>
+
+
+    <!-- REQUESTS -->
+
+    <div class="section-card">
+
+        <h2>📊 Recent Requests</h2>
+
+        <table class="request-table">
+
+            <thead>
+
+                <tr>
+                    <th>Request ID</th>
+                    <th>Item</th>
+                    <th>Reward (₹)</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr>
+
+                    <td>
+                        <span class="request-id">
+                            #101
+                        </span>
+                    </td>
+
+                    <td>
+                        🛒 Groceries
+                    </td>
+
+                    <td>
+                        <span class="reward">
+                            ₹80
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="status pending">
+                            ● Pending
+                        </span>
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        <span class="request-id">
+                            #102
+                        </span>
+                    </td>
+
+                    <td>
+                        🎂 Birthday Cake
+                    </td>
+
+                    <td>
+                        <span class="reward">
+                            ₹150
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="status accepted">
+                            ✓ Accepted
+                        </span>
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        <span class="request-id">
+                            #103
+                        </span>
+                    </td>
+
+                    <td>
+                        📚 Stationery
+                    </td>
+
+                    <td>
+                        <span class="reward">
+                            ₹50
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="status completed">
+                            ✓ Completed
+                        </span>
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+
+        <!-- LINKS -->
+
+        <div class="bottom-links">
+
+            <a
+                href="/request_list"
+                class="dashboard-btn primary-btn"
+            >
+                📋 Browse Requests
+            </a>
+
+            <a
+                href="/feedback"
+                class="dashboard-btn secondary-btn"
+            >
+                ⭐ Give Feedback
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock %}

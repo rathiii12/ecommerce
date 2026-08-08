@@ -6,58 +6,353 @@ Request List - HostelHelp
 
 {% block content %}
 
-<h2>Available Requests</h2>
+<style>
+    .request-page {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
 
-<p>Browse all pending requests posted by hostel students.</p>
+    .page-header {
+        background: linear-gradient(135deg, #5746e8, #7566ee);
+        color: white;
+        padding: 32px;
+        border-radius: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 25px rgba(87, 70, 232, 0.18);
+    }
 
-<hr>
+    .page-header h1 {
+        margin: 0;
+        font-size: 30px;
+    }
 
-<table border="1" cellpadding="10">
+    .page-header p {
+        margin: 8px 0 0;
+        opacity: 0.9;
+    }
 
-    <tr>
-        <th>Request ID</th>
-        <th>Student Name</th>
-        <th>Title</th>
-        <th>Item</th>
-        <th>Shop</th>
-        <th>Reward (₹)</th>
-        <th>Status</th>
-        <th>Action</th>
-    </tr>
+    .request-card {
+        background: white;
+        border-radius: 18px;
+        padding: 25px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+        overflow-x: auto;
+    }
 
-    {% for request in requests %}
+    .request-card h2 {
+        margin-top: 0;
+        color: #29245c;
+        font-size: 21px;
+    }
 
-    <tr>
-        <td>{{ request.id }}</td>
-        <td>{{ request.student_name }}</td>
-        <td>{{ request.title }}</td>
-        <td>{{ request.item_name }}</td>
-        <td>{{ request.shop_name }}</td>
-        <td>{{ request.reward_amount }}</td>
-        <td>{{ request.status }}</td>
+    .request-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 900px;
+        margin-top: 18px;
+    }
 
-        <td>
-            <a href="/request_details/{{ request.id }}">
-                <button>View</button>
-            </a>
+    .request-table th {
+        background: #f3f1ff;
+        color: #40377d;
+        padding: 15px 12px;
+        text-align: left;
+        font-size: 13px;
+        white-space: nowrap;
+    }
 
-            {% if request.status == "Pending" %}
-            <a href="/accept_request/{{ request.id }}">
-                <button>Accept</button>
-            </a>
-            {% endif %}
-        </td>
+    .request-table td {
+        padding: 15px 12px;
+        border-bottom: 1px solid #eeeeee;
+        color: #555;
+        vertical-align: middle;
+    }
 
-    </tr>
+    .request-table tbody tr:hover {
+        background: #fafaff;
+    }
 
-    {% endfor %}
+    .request-id {
+        color: #5746e8;
+        font-weight: 700;
+    }
 
-</table>
+    .student-name {
+        color: #29245c;
+        font-weight: 600;
+    }
 
-<hr>
+    .title-text {
+        font-weight: 600;
+        color: #444;
+    }
 
-<p>
-    <a href="/day_scholar_dashboard">⬅ Back to Dashboard</a>
-</p>
+    .reward {
+        color: #18864b;
+        font-weight: 700;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .status-pending {
+        background: #fff5df;
+        color: #a66a00;
+    }
+
+    .status-accepted {
+        background: #e8f7ef;
+        color: #18864b;
+    }
+
+    .status-completed {
+        background: #e7f0ff;
+        color: #3565b8;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .view-btn,
+    .accept-btn {
+        display: inline-block;
+        padding: 9px 13px;
+        border-radius: 8px;
+        text-decoration: none;
+        border: none;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .view-btn {
+        background: #eeeaff;
+        color: #5746e8;
+    }
+
+    .view-btn:hover {
+        background: #ded9ff;
+    }
+
+    .accept-btn {
+        background: #5746e8;
+        color: white;
+    }
+
+    .accept-btn:hover {
+        background: #4635d0;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #777;
+    }
+
+    .empty-icon {
+        font-size: 50px;
+        margin-bottom: 10px;
+    }
+
+    .empty-state h3 {
+        color: #29245c;
+        margin: 5px 0;
+    }
+
+    @media (max-width: 700px) {
+        .page-header {
+            padding: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 25px;
+        }
+    }
+</style>
+
+
+<div class="request-page">
+
+    <!-- HEADER -->
+
+    <div class="page-header">
+
+        <h1>📋 Available Requests</h1>
+
+        <p>
+            Browse student requests and accept tasks you can help with.
+        </p>
+
+    </div>
+
+
+    <!-- REQUEST TABLE -->
+
+    <div class="request-card">
+
+        <h2>🛒 Request List</h2>
+
+        {% if requests %}
+
+        <table class="request-table">
+
+            <thead>
+
+                <tr>
+                    <th>Request ID</th>
+                    <th>Student Name</th>
+                    <th>Title</th>
+                    <th>Item</th>
+                    <th>Shop</th>
+                    <th>Reward</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for request in requests %}
+
+                <tr>
+
+                    <td>
+                        <span class="request-id">
+                            #{{ request.id }}
+                        </span>
+                    </td>
+
+
+                    <td>
+                        <span class="student-name">
+                            {{ request.student_name }}
+                        </span>
+                    </td>
+
+
+                    <td>
+                        <span class="title-text">
+                            {{ request.title }}
+                        </span>
+                    </td>
+
+
+                    <td>
+                        {{ request.item_name }}
+                    </td>
+
+
+                    <td>
+                        🏪 {{ request.shop_name }}
+                    </td>
+
+
+                    <td>
+                        <span class="reward">
+                            ₹{{ request.reward_amount }}
+                        </span>
+                    </td>
+
+
+                    <td>
+
+                        {% if request.status == "Pending" %}
+
+                            <span class="status status-pending">
+                                ● Pending
+                            </span>
+
+                        {% elif request.status == "Accepted" %}
+
+                            <span class="status status-accepted">
+                                ✓ Accepted
+                            </span>
+
+                        {% elif request.status == "Completed" %}
+
+                            <span class="status status-completed">
+                                ✓ Completed
+                            </span>
+
+                        {% else %}
+
+                            <span class="status status-pending">
+                                {{ request.status }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        <div class="action-buttons">
+
+                            <a
+                                href="/request_details/{{ request.id }}"
+                                class="view-btn"
+                            >
+                                👁 View
+                            </a>
+
+
+                            {% if request.status == "Pending" %}
+
+                            <a
+                                href="/accept_request/{{ request.id }}"
+                                class="accept-btn"
+                            >
+                                ✓ Accept
+                            </a>
+
+                            {% endif %}
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                📭
+            </div>
+
+            <h3>No Requests Available</h3>
+
+            <p>
+                There are currently no requests to display.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
 
 {% endblock %}

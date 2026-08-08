@@ -6,80 +6,449 @@ Request Details - HostelHelp
 
 {% block content %}
 
-<h2>Request Details</h2>
+<style>
+    .details-page {
+        max-width: 1050px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
 
-<hr>
+    .details-header {
+        background: linear-gradient(135deg, #5746e8, #7566ee);
+        color: white;
+        padding: 32px;
+        border-radius: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 28px rgba(87, 70, 232, 0.18);
+    }
 
-<table border="1" cellpadding="10">
+    .details-header h1 {
+        margin: 0;
+        font-size: 30px;
+    }
 
-    <tr>
-        <th>Request ID</th>
-        <td>{{ request.id }}</td>
-    </tr>
+    .details-header p {
+        margin: 8px 0 0;
+        opacity: 0.9;
+    }
 
-    <tr>
-        <th>Student Name</th>
-        <td>{{ request.student_name }}</td>
-    </tr>
+    .details-layout {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 25px;
+    }
 
-    <tr>
-        <th>Request Title</th>
-        <td>{{ request.title }}</td>
-    </tr>
+    .details-card,
+    .side-card {
+        background: white;
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+    }
 
-    <tr>
-        <th>Item Name</th>
-        <td>{{ request.item_name }}</td>
-    </tr>
+    .details-card h2,
+    .side-card h2 {
+        margin-top: 0;
+        color: #29245c;
+    }
 
-    <tr>
-        <th>Preferred Shop</th>
-        <td>{{ request.shop_name }}</td>
-    </tr>
+    .details-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
 
-    <tr>
-        <th>Description</th>
-        <td>{{ request.description }}</td>
-    </tr>
+    .detail-box {
+        background: #fafaff;
+        border: 1px solid #e7e5f4;
+        border-radius: 11px;
+        padding: 15px;
+    }
 
-    <tr>
-        <th>Delivery Location</th>
-        <td>{{ request.delivery_location }}</td>
-    </tr>
+    .detail-box.full {
+        grid-column: 1 / -1;
+    }
 
-    <tr>
-        <th>Reward Amount</th>
-        <td>₹{{ request.reward_amount }}</td>
-    </tr>
+    .detail-label {
+        color: #888;
+        font-size: 12px;
+        margin-bottom: 6px;
+    }
 
-    <tr>
-        <th>Required Time</th>
-        <td>{{ request.required_time }}</td>
-    </tr>
+    .detail-value {
+        color: #29245c;
+        font-size: 15px;
+        font-weight: 600;
+        word-break: break-word;
+    }
 
-    <tr>
-        <th>Status</th>
-        <td>{{ request.status }}</td>
-    </tr>
+    .description {
+        line-height: 1.7;
+        font-weight: 400;
+        color: #555;
+    }
 
-</table>
+    .request-id {
+        color: #5746e8;
+        font-weight: 700;
+    }
 
-<br>
+    .reward {
+        color: #18864b;
+        font-size: 19px;
+        font-weight: 700;
+    }
 
-{% if request.status == "Pending" %}
-<form action="/accept_request/{{ request.id }}" method="POST">
-    <button type="submit">Accept Request</button>
-</form>
-{% endif %}
+    .status {
+        display: inline-block;
+        padding: 7px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+    }
 
-<br>
+    .pending {
+        background: #fff5df;
+        color: #a66a00;
+    }
 
-<a href="/request_list">
-    <button>Back to Request List</button>
-</a>
+    .accepted {
+        background: #e8f7ef;
+        color: #18864b;
+    }
 
-<a href="/day_scholar_dashboard">
-    <button>Dashboard</button>
-</a>
+    .completed {
+        background: #e7f0ff;
+        color: #3565b8;
+    }
+
+    .side-card {
+        margin-bottom: 20px;
+    }
+
+    .side-card p {
+        color: #666;
+        line-height: 1.6;
+        font-size: 14px;
+    }
+
+    .action-btn {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px;
+        border-radius: 9px;
+        text-align: center;
+        text-decoration: none;
+        font-weight: 600;
+        margin-top: 12px;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .accept-btn {
+        background: #5746e8;
+        color: white;
+    }
+
+    .accept-btn:hover {
+        background: #4635d0;
+    }
+
+    .back-btn {
+        background: #f0eeff;
+        color: #5746e8;
+    }
+
+    .info-box {
+        background: #f5f3ff;
+        border: 1px solid #e1ddff;
+        padding: 15px;
+        border-radius: 10px;
+        color: #4b438d;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 800px) {
+        .details-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .details-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .detail-box.full {
+            grid-column: auto;
+        }
+    }
+</style>
+
+
+<div class="details-page">
+
+    <!-- HEADER -->
+
+    <div class="details-header">
+
+        <h1>📋 Request Details</h1>
+
+        <p>
+            View complete information about this request.
+        </p>
+
+    </div>
+
+
+    <div class="details-layout">
+
+        <!-- MAIN DETAILS -->
+
+        <div class="details-card">
+
+            <h2>📝 Request Information</h2>
+
+            <div class="details-grid">
+
+                <div class="detail-box">
+
+                    <div class="detail-label">
+                        Request ID
+                    </div>
+
+                    <div class="detail-value request-id">
+                        #{{ request.id }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <div class="detail-label">
+                        Student Name
+                    </div>
+
+                    <div class="detail-value">
+                        {{ request.student_name }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <div class="detail-label">
+                        Request Title
+                    </div>
+
+                    <div class="detail-value">
+                        {{ request.title }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <div class="detail-label">
+                        Item Name
+                    </div>
+
+                    <div class="detail-value">
+                        {{ request.item_name }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <div class="detail-label">
+                        Preferred Shop
+                    </div>
+
+                    <div class="detail-value">
+                        🏪 {{ request.shop_name }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <div class="detail-label">
+                        Delivery Location
+                    </div>
+
+                    <div class="detail-value">
+                        📍 {{ request.delivery_location }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-box full">
+
+                    <div class="detail-label">
+                        Description
+                    </div>
+
+                    <div class="detail-value description">
+                        {{ request.description }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <div class="detail-label">
+                        Reward Amount
+                    </div>
+
+                    <div class="reward">
+                        ₹{{ request.reward_amount }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <div class="detail-label">
+                        Required Time
+                    </div>
+
+                    <div class="detail-value">
+                        📅 {{ request.required_time }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-box full">
+
+                    <div class="detail-label">
+                        Current Status
+                    </div>
+
+                    <div>
+
+                        {% if request.status == "Pending" %}
+
+                            <span class="status pending">
+                                ● Pending
+                            </span>
+
+                        {% elif request.status == "Accepted" %}
+
+                            <span class="status accepted">
+                                ✓ Accepted
+                            </span>
+
+                        {% elif request.status == "Completed" %}
+
+                            <span class="status completed">
+                                ✓ Completed
+                            </span>
+
+                        {% else %}
+
+                            <span class="status pending">
+                                {{ request.status }}
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div>
+
+            <div class="side-card">
+
+                <h2>⚡ Request Action</h2>
+
+                {% if request.status == "Pending" %}
+
+                    <p>
+                        This request is currently available.
+                        If you can help the student, you can accept
+                        this task.
+                    </p>
+
+                    <form
+                        action="/accept_request/{{ request.id }}"
+                        method="POST"
+                    >
+
+                        <button
+                            type="submit"
+                            class="action-btn accept-btn"
+                        >
+                            ✓ Accept Request
+                        </button>
+
+                    </form>
+
+                {% elif request.status == "Accepted" %}
+
+                    <div class="info-box">
+                        ✓ This request has already been accepted.
+                    </div>
+
+                {% elif request.status == "Completed" %}
+
+                    <div class="info-box">
+                        ✓ This request has been completed successfully.
+                    </div>
+
+                {% else %}
+
+                    <div class="info-box">
+                        Current status: {{ request.status }}
+                    </div>
+
+                {% endif %}
+
+
+                <a
+                    href="/request_list"
+                    class="action-btn back-btn"
+                >
+                    ← Back to Requests
+                </a>
+
+            </div>
+
+
+            <div class="side-card">
+
+                <h2>🛡️ HostelHelp</h2>
+
+                <p>
+                    Please check the request details carefully before
+                    accepting a task. Make sure you can complete the
+                    request within the required time.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock %}
