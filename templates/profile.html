@@ -4,82 +4,227 @@
 Profile - HostelHelp
 {% endblock %}
 
+
 {% block content %}
 
-<h2>My Profile</h2>
 
-<hr>
+<section class="profile-card">
 
-<table border="1" cellpadding="10">
 
-    <tr>
-        <th>Full Name</th>
-        <td>{{ user.name }}</td>
-    </tr>
+    <img src="{{ url_for('static', filename='images/student.png') }}"
+         alt="Profile Image">
 
-    <tr>
-        <th>Email</th>
-        <td>{{ user.email }}</td>
-    </tr>
 
-    <tr>
-        <th>Phone Number</th>
-        <td>{{ user.phone }}</td>
-    </tr>
+    <h2>
+        {{ user.name }}
+    </h2>
 
-    <tr>
-        <th>Department</th>
-        <td>{{ user.department }}</td>
-    </tr>
 
-    <tr>
-        <th>Year</th>
-        <td>{{ user.year }}</td>
-    </tr>
+    <p>
+        📧 {{ user.email }}
+    </p>
 
-    <tr>
-        <th>Role</th>
-        <td>{{ user.role }}</td>
-    </tr>
 
-    <tr>
-        <th>College ID</th>
-        <td>{{ user.college_id }}</td>
-    </tr>
+    <p>
+        📱 {{ user.phone }}
+    </p>
 
-</table>
 
-<hr>
+    <p>
+        🎓 {{ user.department }}
+    </p>
 
-<h3>Account Summary</h3>
 
-<ul>
-    <li>Total Requests : {{ total_requests }}</li>
-    <li>Completed Requests : {{ completed_requests }}</li>
-    <li>Accepted Tasks : {{ accepted_tasks }}</li>
-    <li>Rewards Earned : ₹{{ total_rewards }}</li>
-</ul>
+    <p>
+        📚 Year : {{ user.year }}
+    </p>
 
-<hr>
 
-<h3>Account Actions</h3>
+    <p>
+        👤 Role : {{ user.role }}
+    </p>
 
-<a href="/edit_profile">
-    <button>Edit Profile</button>
-</a>
 
-<a href="/change_password">
-    <button>Change Password</button>
-</a>
+    <p>
+        🆔 College ID : {{ user.college_id }}
+    </p>
 
-<a href="/logout">
-    <button>Logout</button>
-</a>
 
-<br><br>
+
+</section>
+
+
+
+
+<!-- Account Summary -->
+
+<section class="stats">
+
+
+    <div class="stat-box">
+
+        <h2>
+            {{ total_requests }}
+        </h2>
+
+        <p>
+            Total Requests
+        </p>
+
+    </div>
+
+
+
+
+    <div class="stat-box">
+
+        <h2>
+            {{ completed_requests }}
+        </h2>
+
+        <p>
+            Completed Requests
+        </p>
+
+    </div>
+
+
+
+
+
+    <div class="stat-box">
+
+        <h2>
+            {{ accepted_tasks }}
+        </h2>
+
+        <p>
+            Accepted Tasks
+        </p>
+
+    </div>
+
+
+
+
+
+    <div class="stat-box">
+
+        <h2>
+            ₹{{ total_rewards }}
+        </h2>
+
+        <p>
+            Rewards Earned
+        </p>
+
+    </div>
+
+
+
+</section>
+
+
+
+
+
+
+<!-- Actions -->
+
+<section class="dashboard-grid">
+
+
+    <div class="dashboard-card">
+
+        <h3>
+            ✏️ Edit Profile
+        </h3>
+
+        <p>
+            Update your personal information.
+        </p>
+
+
+        <a href="/edit_profile">
+
+            <button>
+                Edit Profile
+            </button>
+
+        </a>
+
+
+    </div>
+
+
+
+
+
+    <div class="dashboard-card">
+
+        <h3>
+            🔐 Change Password
+        </h3>
+
+        <p>
+            Update your account password.
+        </p>
+
+
+        <a href="/change_password">
+
+            <button class="btn-warning">
+                Change Password
+            </button>
+
+        </a>
+
+
+    </div>
+
+
+
+
+
+    <div class="dashboard-card">
+
+        <h3>
+            🚪 Logout
+        </h3>
+
+        <p>
+            Securely logout from HostelHelp.
+        </p>
+
+
+        <a href="/logout">
+
+            <button class="btn-danger">
+                Logout
+            </button>
+
+        </a>
+
+
+    </div>
+
+
+
+</section>
+
+
+
+
+
 
 <a href="/student_dashboard">
-    <button>Back to Dashboard</button>
+
+    <button>
+        ⬅ Back to Dashboard
+    </button>
+
 </a>
+
+
 
 {% endblock %}

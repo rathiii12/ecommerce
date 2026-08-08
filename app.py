@@ -1,8 +1,11 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, session, redirect
 from models import db, User, Request, Feedback
 
 
 app = Flask(__name__)
+
+# Session Secret Key
+app.secret_key = "hostelhelp_secret_key"
 
 
 # DATABASE CONFIG
@@ -36,8 +39,6 @@ def register():
         role = request.form['role']
 
 
-        # Check existing email
-
         existing_user = User.query.filter_by(email=email).first()
 
         if existing_user:
@@ -57,7 +58,7 @@ def register():
         db.session.commit()
 
 
-        return render_template("login.html")
+        return redirect('/login')
 
 
     return render_template("register.html")
@@ -82,23 +83,24 @@ def login():
         if user and user.password == password:
 
 
+            session['user_id'] = user.id
+            session['username'] = user.name
+            session['role'] = user.role
+
+
+
             if user.role.lower() == "hosteller":
 
-                return render_template(
-                    "student_dashboard.html",
-                    username=user.name
-                )
+                return redirect('/student_dashboard')
 
 
             elif user.role.lower() == "day_scholar":
 
-                return render_template(
-                    "day_scholar_dashboard.html",
-                    username=user.name
-                )
+                return redirect('/day_scholar_dashboard')
 
 
             else:
+
                 return "Invalid Role"
 
 
@@ -113,15 +115,21 @@ def login():
 
 
 
+
 # STUDENT DASHBOARD
 
 @app.route('/student_dashboard')
 def student_dashboard():
 
+    if 'user_id' not in session:
+        return redirect('/login')
+
+
     return render_template(
         "student_dashboard.html",
-        username="Student"
+        username=session.get('username')
     )
+
 
 
 
@@ -132,10 +140,20 @@ def student_dashboard():
 @app.route('/day_scholar_dashboard')
 def day_scholar_dashboard():
 
+
+    if 'user_id' not in session:
+        return redirect('/login')
+
+
+    requests = Request.query.all()
+
+
     return render_template(
-        "day_scholar_dashboard.html",
-        username="Day Scholar"
+        'day_scholar_dashboard.html',
+        username=session.get('username'),
+        requests=requests
     )
+
 
 
 
@@ -154,6 +172,7 @@ def create_request():
 
 
 
+
 # REQUEST LIST
 
 @app.route('/request_list')
@@ -161,10 +180,12 @@ def request_list():
 
     requests = Request.query.all()
 
+
     return render_template(
         "request_list.html",
         requests=requests
     )
+
 
 
 
@@ -177,10 +198,12 @@ def request_details(id):
 
     req = Request.query.get_or_404(id)
 
+
     return render_template(
         "request_details.html",
         request=req
     )
+
 
 
 
@@ -200,6 +223,7 @@ def my_requests():
 
 
 
+
 # ACCEPTED TASKS
 
 @app.route('/accepted_tasks')
@@ -214,14 +238,32 @@ def accepted_tasks():
 
 
 
+
 # PROFILE
 
 @app.route('/profile')
 def profile():
 
+    user = {
+        "name": session.get("username"),
+        "email": "student@gmail.com",
+        "phone": "9876543210",
+        "department": "CSE",
+        "year": "2",
+        "role": session.get("role"),
+        "college_id": "25CSE001"
+    }
+
+
     return render_template(
-        "profile.html"
+        "profile.html",
+        user=user,
+        total_requests=0,
+        completed_requests=0,
+        accepted_tasks=0,
+        total_rewards=0
     )
+
 
 
 
@@ -234,10 +276,12 @@ def feedback():
 
     feedbacks = Feedback.query.all()
 
+
     return render_template(
         "feedback.html",
         feedbacks=feedbacks
     )
+
 
 
 
@@ -254,6 +298,7 @@ def about():
 
 
 
+
 @app.route('/contact')
 def contact():
 
@@ -265,11 +310,28 @@ def contact():
 
 
 
-# CREATE TABLES
+
+# LOGOUT
+
+@app.route('/logout')
+def logout():
+
+    session.clear()
+
+    return redirect('/login')
+
+
+
+
+
+
+# CREATE DATABASE TABLES
 
 if __name__ == "__main__":
 
+
     with app.app_context():
+
         db.create_all()
 
 
